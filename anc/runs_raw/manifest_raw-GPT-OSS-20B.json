@@ -1,0 +1,21 @@
+{
+  "label": "raw-GPT-OSS-20B",
+  "repo": "openai/gpt-oss-20b",
+  "revision_sha": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "vllm": "0.10.1.1",
+  "transformers": "4.57.6",
+  "gpu": "A100-40GB",
+  "dtype": "auto",
+  "max_model_len": 8192,
+  "decode": {
+    "temperature": 0.0,
+    "max_tokens": 4096,
+    "seed": 0,
+    "greedy": true
+  },
+  "system_prompt": null,
+  "chat_template_render": "<|start|>system<|message|>You are ChatGPT, a large language model trained by OpenAI.\nKnowledge cutoff: 2024-06\nCurrent date: 2026-06-11\n\nReasoning: medium\n\n# Valid channels: analysis, commentary, final. Channel must be included for every message.<|end|><|start|>user<|message|><<USER_PROMPT>><|end|><|start|>assistant",
+  "acc_full": 1.0,
+  "acc_ablated": 1.0,
+  "I": 1.0
+}

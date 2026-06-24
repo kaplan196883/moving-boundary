@@ -1,0 +1,21 @@
+{
+  "label": "raw-Qwen2.5-7B",
+  "repo": "Qwen/Qwen2.5-7B-Instruct",
+  "revision_sha": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "vllm": "0.10.1.1",
+  "transformers": "4.57.6",
+  "gpu": "A100-40GB",
+  "dtype": "auto",
+  "max_model_len": 8192,
+  "decode": {
+    "temperature": 0.0,
+    "max_tokens": 4096,
+    "seed": 0,
+    "greedy": true
+  },
+  "system_prompt": null,
+  "chat_template_render": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\n<<USER_PROMPT>><|im_end|>\n<|im_start|>assistant\n",
+  "acc_full": 1.0,
+  "acc_ablated": 0.11666666666666667,
+  "I": 0.11666666666666667
+}

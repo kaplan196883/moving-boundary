@@ -1,0 +1,60 @@
+{"id": 0, "k": 2, "gold": 88, "pred": 88, "raw": "analysisCompute: start 23, multiply by 3 => 69, add 19 => 88.assistantfinal88"}
+{"id": 1, "k": 2, "gold": 164, "pred": 164, "raw": "analysisCompute: 33*4=132, +32=164.assistantfinal164"}
+{"id": 2, "k": 2, "gold": 90, "pred": 90, "raw": "analysisWe just sum: 31+19+40=90.assistantfinal90"}
+{"id": 3, "k": 2, "gold": 62, "pred": 62, "raw": "analysisWe need 89-8-19 = 89-27=62.assistantfinal62"}
+{"id": 4, "k": 2, "gold": 111, "pred": 111, "raw": "analysisCompute: start 40, multiply by 3 => 120, subtract 9 => 111.assistantfinal111"}
+{"id": 5, "k": 2, "gold": 69, "pred": 69, "raw": "analysisWe just compute: 63 +10 -4 = 69.assistantfinal69"}
+{"id": 6, "k": 2, "gold": 105, "pred": 105, "raw": "analysisWe need 97-26+34 = 97-26=71, +34=105.assistantfinal105"}
+{"id": 7, "k": 2, "gold": 81, "pred": 81, "raw": "analysisWe just compute: 68 + 40 = 108, minus 27 = 81.assistantfinal81"}
+{"id": 8, "k": 2, "gold": 94, "pred": 94, "raw": "analysisWe just sum: 66+9+19=94.assistantfinal94"}
+{"id": 9, "k": 2, "gold": 63, "pred": 63, "raw": "analysisWe just compute: 49 + 29 = 78; 78 - 15 = 63.assistantfinal63"}
+{"id": 10, "k": 2, "gold": 50, "pred": 50, "raw": "analysisWe just compute: 40 -12 +22 = 50.assistantfinal50"}
+{"id": 11, "k": 2, "gold": 155, "pred": 155, "raw": "analysisCompute: 29*4=116, +39=155.assistantfinal155"}
+{"id": 12, "k": 2, "gold": 6, "pred": 6, "raw": "analysisWe need 40 -13 -21 = 6.assistantfinal6"}
+{"id": 13, "k": 2, "gold": 40, "pred": 40, "raw": "analysisCompute: 48-27=21, +19=40.assistantfinal40"}
+{"id": 14, "k": 2, "gold": 93, "pred": 93, "raw": "analysisWe need 71-3+25 = 93.assistantfinal93"}
+{"id": 15, "k": 3, "gold": 44, "pred": 44, "raw": "analysisWe just compute: 83-29=54, -5=49, -5=44.assistantfinal44"}
+{"id": 16, "k": 3, "gold": 114, "pred": 114, "raw": "analysisCompute: 91-24=67; 67-29=38; 38*3=114.assistantfinal114"}
+{"id": 17, "k": 3, "gold": 133, "pred": 133, "raw": "analysisCompute: start 37. Multiply by 3 => 111. Add 8 => 119. Add 14 => 133.assistantfinal133"}
+{"id": 18, "k": 3, "gold": 66, "pred": 66, "raw": "analysisWe just compute: 74 + 29 = 103. 103 - 20 = 83. 83 - 17 = 66.assistantfinal66"}
+{"id": 19, "k": 3, "gold": 98, "pred": 98, "raw": "analysisCompute: start 21. Multiply by 4 => 84. Add 39 => 123. Subtract 25 => 98.assistantfinal98"}
+{"id": 20, "k": 3, "gold": 75, "pred": 75, "raw": "analysisCompute: 34-14=20; +34=54; +21=75.assistantfinal75"}
+{"id": 21, "k": 3, "gold": 97, "pred": 97, "raw": "analysisWe just compute: start 84, +24=108, +14=122, -25=97.assistantfinal97"}
+{"id": 22, "k": 3, "gold": 139, "pred": 139, "raw": "analysisWe just compute: 87 +25 =112, minus1 =111, plus28 =139.assistantfinal139"}
+{"id": 23, "k": 3, "gold": 112, "pred": 112, "raw": "analysisSum 27+10+36+39=112.assistantfinal112"}
+{"id": 24, "k": 3, "gold": 118, "pred": 118, "raw": "analysisCompute: 80+21=101, -7=94, +24=118.assistantfinal118"}
+{"id": 25, "k": 3, "gold": 134, "pred": 134, "raw": "analysisWe need compute: start 67, remove 29 => 38. Multiply by 3 => 114. Add 20 => 134.assistantfinal134"}
+{"id": 26, "k": 3, "gold": 131, "pred": 131, "raw": "analysisWe just sum: 63+40=103, +19=122, +9=131.assistantfinal131"}
+{"id": 27, "k": 3, "gold": 99, "pred": 99, "raw": "analysisJust sum: 27+9+26+37=99.assistantfinal99"}
+{"id": 28, "k": 3, "gold": 191, "pred": 191, "raw": "analysisWe just sum: 82+39=121, +35=156, +35=191.assistantfinal191"}
+{"id": 29, "k": 3, "gold": 35, "pred": 35, "raw": "analysisWe just compute: start 32, +32 =64, -14=50, -15=35.assistantfinal35"}
+{"id": 30, "k": 4, "gold": 73, "pred": 73, "raw": "analysisWe just compute: start 32, +30=62, -26=36, +20=56, +17=73.assistantfinal73"}
+{"id": 31, "k": 4, "gold": 7, "pred": 7, "raw": "analysisCompute: 37-6=31; 31-15=16; 16+9=25; 25-18=7.assistantfinal7"}
+{"id": 32, "k": 4, "gold": 91, "pred": 91, "raw": "analysisWe just compute: 89 +10+15 -16 -7 = 89+25-23=89+2=91.assistantfinal91"}
+{"id": 33, "k": 4, "gold": 3, "pred": 3, "raw": "analysisCompute: 41-1-9-10-18 = 41-38=3.assistantfinal3"}
+{"id": 34, "k": 4, "gold": 156, "pred": 156, "raw": "analysisCompute: 82+17=99; 99-7=92; 92+39=131; 131+25=156.assistantfinal156"}
+{"id": 35, "k": 4, "gold": 110, "pred": 110, "raw": "analysisCompute: 94-17=77; +8=85; +16=101; +9=110.assistantfinal110"}
+{"id": 36, "k": 4, "gold": 49, "pred": 49, "raw": "analysisWe need final count: start 71, +20=91, +10=101, -22=79, -30=49.assistantfinal49"}
+{"id": 37, "k": 4, "gold": 31, "pred": 31, "raw": "analysisWe need final count: start 60, +21 =81, -5=76, -15=61, -30=31.assistantfinal31"}
+{"id": 38, "k": 4, "gold": 90, "pred": 90, "raw": "analysisWe just compute: 78 +9+37 -5 -29 = 78+46-34=124-34=90.assistantfinal90"}
+{"id": 39, "k": 4, "gold": 116, "pred": 116, "raw": "analysisCompute: 67-6=61; 61-27=34; 34*4=136; 136-20=116.assistantfinal116"}
+{"id": 40, "k": 4, "gold": 63, "pred": 63, "raw": "analysisCompute: start 21. Multiply by 4 => 84. Subtract 30 => 54. Add 13 => 67. Subtract 4 => 63.assistantfinal63"}
+{"id": 41, "k": 4, "gold": 139, "pred": 139, "raw": "analysisWe just compute: 90 +22 =112; -20=92; +26=118; +21=139.assistantfinal139"}
+{"id": 42, "k": 4, "gold": 59, "pred": 59, "raw": "analysisWe just compute: start 52, +10 =62, -27=35, -2=33, +26=59.assistantfinal59"}
+{"id": 43, "k": 4, "gold": 94, "pred": 94, "raw": "analysisWe just compute: start 53, +33 =86, -18=68, +12=80, +14=94.assistantfinal94"}
+{"id": 44, "k": 4, "gold": 121, "pred": 121, "raw": "analysisWe just compute: start 67, +32=99, +7=106, -12=94, +27=121.assistantfinal121"}
+{"id": 45, "k": 5, "gold": 93, "pred": 93, "raw": "analysisCompute: 51+27=78; -20=58; +20=78; +16=94; -1=93.assistantfinal93"}
+{"id": 46, "k": 5, "gold": 149, "pred": 149, "raw": "analysisCompute: start 62. minus 26 => 36. multiply by 4 => 144. plus 22 => 166. plus 11 => 177. minus 28 => 149.assistantfinal149"}
+{"id": 47, "k": 5, "gold": 97, "pred": 97, "raw": "analysisCompute: 48+34=82; -10=72; +19=91; +17=108; -11=97.assistantfinal97"}
+{"id": 48, "k": 5, "gold": 143, "pred": 143, "raw": "analysisCompute: start 55. Remove 21 =>34. Multiply by3 =>102. Remove1 =>101. Add21 =>122. Add21 =>143.assistantfinal143"}
+{"id": 49, "k": 5, "gold": 152, "pred": 152, "raw": "analysisCompute: 96-12-14+29+21+32 = 96-26+82 = 70+82=152.assistantfinal152"}
+{"id": 50, "k": 5, "gold": 95, "pred": 95, "raw": "analysisCompute: 88+28=116; -3=113; -20=93; -22=71; +24=95.assistantfinal95"}
+{"id": 51, "k": 5, "gold": 14, "pred": 14, "raw": "analysisCompute: 72-13=59; -18=41; +17=58; -22=36; -22=14.assistantfinal14"}
+{"id": 52, "k": 5, "gold": 61, "pred": 61, "raw": "analysisCompute: 98-13=85; +24=109; -7=102; -26=76; -15=61.assistantfinal61"}
+{"id": 53, "k": 5, "gold": 86, "pred": 86, "raw": "analysisCompute: start 47. minus 26 =>21. multiply by2 =>42. plus23 =>65. minus3 =>62. plus24 =>86.assistantfinal86"}
+{"id": 54, "k": 5, "gold": 114, "pred": 114, "raw": "analysisWe compute: start 38. +7=45. +35=80. +34=114. -29=85. +29=114. Answer 114.assistantfinal114"}
+{"id": 55, "k": 5, "gold": 114, "pred": 114, "raw": "analysisWe just compute: start 51. +5=56. +32=88. +16=104. -2=102. +12=114.assistantfinal114"}
+{"id": 56, "k": 5, "gold": 80, "pred": 80, "raw": "analysisCompute: 79-25=54; -20=34; *4=136; -27=109; -29=80.assistantfinal80"}
+{"id": 57, "k": 5, "gold": 91, "pred": 91, "raw": "analysisCompute: 80-9=71; +22=93; -21=72; +22=94; -3=91.assistantfinal91"}
+{"id": 58, "k": 5, "gold": 63, "pred": 63, "raw": "analysisCompute: start 50. Remove 11 ->39. Remove 29 ->10. Multiply by 2 ->20. Add 14 ->34. Add 29 ->63.assistantfinal63"}
+{"id": 59, "k": 5, "gold": 58, "pred": 58, "raw": "analysisCompute: 47+31=78; -11=67; -14=53; +18=71; -13=58.assistantfinal58"}

@@ -1,0 +1,60 @@
+{"id": 0, "k": 2, "gold": 88, "pred": 88, "raw": "Let's think step by step: start 23; x3 = 69; +19 = 88. Final answer: 88"}
+{"id": 1, "k": 2, "gold": 164, "pred": 164, "raw": "Let's think step by step: start 33; x4 = 132; +32 = 164. Final answer: 164"}
+{"id": 2, "k": 2, "gold": 90, "pred": 90, "raw": "Let's think step by step: start 31; +19 = 50; +40 = 90. Final answer: 90."}
+{"id": 3, "k": 2, "gold": 62, "pred": 62, "raw": "Let's think step by step: start 89; -8 = 81; -19 = 62. Final answer: 62"}
+{"id": 4, "k": 2, "gold": 111, "pred": 111, "raw": "Let's think step by step: start 40; x3 = 120; -9 = 111. Final answer: 111."}
+{"id": 5, "k": 2, "gold": 69, "pred": 69, "raw": "Let's think step by step: start 63; +10 = 73; -4 = 69. Final answer: 69."}
+{"id": 6, "k": 2, "gold": 105, "pred": 105, "raw": "Let's think step by step: start 97; -26 = 71; +34 = 105. Final answer: 105."}
+{"id": 7, "k": 2, "gold": 81, "pred": 81, "raw": "Let's think step by step: start 68; +40 = 108; -27 = 81. Final answer: 81"}
+{"id": 8, "k": 2, "gold": 94, "pred": 94, "raw": "Let's think step by step: start 66; +9 = 75; +19 = 94. Final answer: 94"}
+{"id": 9, "k": 2, "gold": 63, "pred": 63, "raw": "Let's think step by step: start 49; +29 = 78; -15 = 63. Final answer: 63"}
+{"id": 10, "k": 2, "gold": 50, "pred": 50, "raw": "Let's think step by step: start 40; -12 = 28; +22 = 50. Final answer: 50."}
+{"id": 11, "k": 2, "gold": 155, "pred": 155, "raw": "Let's think step by step: start 29; x4 = 116; +39 = 155. Final answer: 155"}
+{"id": 12, "k": 2, "gold": 6, "pred": 6, "raw": "Let's think step by step: start 40; -13 = 27; -21 = 6. Final answer: 6"}
+{"id": 13, "k": 2, "gold": 40, "pred": 40, "raw": "Let's think step by step: start 48; -27 = 21; +19 = 40. Final answer: 40."}
+{"id": 14, "k": 2, "gold": 93, "pred": 93, "raw": "Let's think step by step: start 71; -3 = 68; +25 = 93. Final answer: 93"}
+{"id": 15, "k": 3, "gold": 44, "pred": 44, "raw": "Let's think step by step: start 83; -29 = 54; -5 = 49; -5 = 44. Final answer: 44"}
+{"id": 16, "k": 3, "gold": 114, "pred": 114, "raw": "Let's think step by step: start 91; -24 = 67; -29 = 38; x3 = 114. Final answer: 114"}
+{"id": 17, "k": 3, "gold": 133, "pred": 133, "raw": "Let's think step by step: start 37; x3 = 111; +8 = 119; +14 = 133. Final answer: 133"}
+{"id": 18, "k": 3, "gold": 66, "pred": 66, "raw": "Let's think step by step: start 74; +29 = 103; -20 = 83; -17 = 66. Final answer: 66"}
+{"id": 19, "k": 3, "gold": 98, "pred": 98, "raw": "Let's think step by step: start 21; x4 = 84; +39 = 123; -25 = 98. Final answer: 98"}
+{"id": 20, "k": 3, "gold": 75, "pred": 75, "raw": "Let's think step by step: start 34; -14 = 20; +34 = 54; +21 = 75.\n\nFinal answer: 75"}
+{"id": 21, "k": 3, "gold": 97, "pred": 97, "raw": "Let's think step by step: start 84; +24 = 108; +14 = 122; -25 = 97. Final answer: 97."}
+{"id": 22, "k": 3, "gold": 139, "pred": 139, "raw": "Let's think step by step: start 87; +25 = 112; -1 = 111; +28 = 139. Final answer: 139"}
+{"id": 23, "k": 3, "gold": 112, "pred": 112, "raw": "Let's think step by step: start 27; +10 = 37; +36 = 73; +39 = 112. Final answer: 112"}
+{"id": 24, "k": 3, "gold": 118, "pred": 118, "raw": "Let's think step by step: start 80; +21 = 101; -7 = 94; +24 = 118. Final answer: 118"}
+{"id": 25, "k": 3, "gold": 134, "pred": 134, "raw": "Let's think step by step: start 67; -29 = 38; x3 = 114; +20 = 134. Final answer: 134"}
+{"id": 26, "k": 3, "gold": 131, "pred": 131, "raw": "Let's think step by step: start 63; +40 = 103; +19 = 122; +9 = 131. Final answer: 131"}
+{"id": 27, "k": 3, "gold": 99, "pred": 99, "raw": "Let's think step by step: start 27; +9 = 36; +26 = 62; +37 = 99. Final answer: 99."}
+{"id": 28, "k": 3, "gold": 191, "pred": 191, "raw": "Let's think step by step: start 82; +39 = 121; +35 = 156; +35 = 191. Final answer: 191"}
+{"id": 29, "k": 3, "gold": 35, "pred": 35, "raw": "Let's think step by step: start 32; +32 = 64; -14 = 50; -15 = 35.\n\nFinal answer: 35"}
+{"id": 30, "k": 4, "gold": 73, "pred": 73, "raw": "Let's think step by step: start 32; +30 = 62; -26 = 36; +20 = 56; +17 = 73. Final answer: 73"}
+{"id": 31, "k": 4, "gold": 7, "pred": 7, "raw": "Let's think step by step: start 37; -6 = 31; -15 = 16; +9 = 25; -18 = 7. Final answer: 7"}
+{"id": 32, "k": 4, "gold": 91, "pred": 91, "raw": "Let's think step by step: start 89; +10 = 99; +15 = 114; -16 = 98; -7 = 91. Final answer: 91"}
+{"id": 33, "k": 4, "gold": 3, "pred": 3, "raw": "Let's think step by step: start 41; -1 = 40; -9 = 31; -10 = 21; -18 = 3. Final answer: 3"}
+{"id": 34, "k": 4, "gold": 156, "pred": 156, "raw": "Let's think step by step: start 82; +17 = 99; -7 = 92; +39 = 131; +25 = 156. Final answer: 156"}
+{"id": 35, "k": 4, "gold": 110, "pred": 110, "raw": "Let's think step by step: start 94; -17 = 77; +8 = 85; +16 = 101; +9 = 110. Final answer: 110"}
+{"id": 36, "k": 4, "gold": 49, "pred": 49, "raw": "Let's think step by step: start 71; +20 = 91; +10 = 101; -22 = 79; -30 = 49. Final answer: 49."}
+{"id": 37, "k": 4, "gold": 31, "pred": 31, "raw": "Let's think step by step: start 60; +21 = 81; -5 = 76; -15 = 61; -30 = 31. Final answer: 31"}
+{"id": 38, "k": 4, "gold": 90, "pred": 90, "raw": "Let's think step by step: start 78; +9 = 87; +37 = 124; -5 = 119; -29 = 90.\n\nFinal answer: 90"}
+{"id": 39, "k": 4, "gold": 116, "pred": 116, "raw": "Let's think step by step: start 67; -6 = 61; -27 = 34; x4 = 136; -20 = 116. Final answer: 116"}
+{"id": 40, "k": 4, "gold": 63, "pred": 63, "raw": "Let's think step by step: start 21; x4 = 84; -30 = 54; +13 = 67; -4 = 63.\n\nFinal answer: 63"}
+{"id": 41, "k": 4, "gold": 139, "pred": 139, "raw": "Let's think step by step: start 90; +22 = 112; -20 = 92; +26 = 118; +21 = 139. Final answer: 139"}
+{"id": 42, "k": 4, "gold": 59, "pred": 59, "raw": "Let's think step by step: start 52; +10 = 62; -27 = 35; -2 = 33; +26 = 59. Final answer: 59"}
+{"id": 43, "k": 4, "gold": 94, "pred": 94, "raw": "Let's think step by step: start 53; +33 = 86; -18 = 68; +12 = 80; +14 = 94. Final answer: 94."}
+{"id": 44, "k": 4, "gold": 121, "pred": 121, "raw": "Let's think step by step: start 67; +32 = 99; +7 = 106; -12 = 94; +27 = 121.\n\nFinal answer: 121"}
+{"id": 45, "k": 5, "gold": 93, "pred": 93, "raw": "Let's think step by step: start 51; +27 = 78; -20 = 58; +20 = 78; +16 = 94; -1 = 93. Final answer: 93"}
+{"id": 46, "k": 5, "gold": 149, "pred": 149, "raw": "Let's think step by step: start 62; -26 = 36; x4 = 144; +22 = 166; +11 = 177; -28 = 149.\n\nFinal answer: 149"}
+{"id": 47, "k": 5, "gold": 97, "pred": 97, "raw": "Let's think step by step: start 48; +34 = 82; -10 = 72; +19 = 91; +17 = 108; -11 = 97.\n\nFinal answer: 97"}
+{"id": 48, "k": 5, "gold": 143, "pred": 143, "raw": "Let's think step by step: start 55; -21 = 34; x3 = 102; -1 = 101; +21 = 122; +21 = 143. Final answer: 143"}
+{"id": 49, "k": 5, "gold": 152, "pred": 152, "raw": "Let's think step by step: start 96; -12 = 84; -14 = 70; +29 = 99; +21 = 120; +32 = 152. Final answer: 152"}
+{"id": 50, "k": 5, "gold": 95, "pred": 95, "raw": "Let's think step by step: start 88; +28 = 116; -3 = 113; -20 = 93; -22 = 71; +24 = 95.\n\nFinal answer: 95"}
+{"id": 51, "k": 5, "gold": 14, "pred": null, "raw": "ERROR: Error code: 429 - {'id': 'onpq5jJ-7ArivV-a0a5fb2c4b990c64', 'error': {'message': 'Too many requests in a short window. Our rate limits are dynamic - they shift with live model capacity and your traffic shape, so steady traffic and exponential back-off help. Retry starting from ~2s (X-RateLimit-Reset header). If you hit rate limits often, consider a dedicated endpoint or batch inference. See https://docs.together.ai/docs/rate-limits.', 'type': 'dynamic_rate_limit', 'param': None, 'code': None}}"}
+{"id": 52, "k": 5, "gold": 61, "pred": 61, "raw": "Let's think step by step: start 98; -13 = 85; +24 = 109; -7 = 102; -26 = 76; -15 = 61.\n\nFinal answer: 61"}
+{"id": 53, "k": 5, "gold": 86, "pred": 86, "raw": "Let's think step by step: start 47; -26 = 21; x2 = 42; +23 = 65; -3 = 62; +24 = 86. Final answer: 86"}
+{"id": 54, "k": 5, "gold": 114, "pred": 114, "raw": "Let's think step by step: start 38; +7 = 45; +35 = 80; +34 = 114; -29 = 85; +29 = 114.\n\nFinal answer: 114"}
+{"id": 55, "k": 5, "gold": 114, "pred": 114, "raw": "Let's think step by step: start 51; +5 = 56; +32 = 88; +16 = 104; -2 = 102; +12 = 114. Final answer: 114"}
+{"id": 56, "k": 5, "gold": 80, "pred": 80, "raw": "Let's think step by step: start 79; -25 = 54; -20 = 34; x4 = 136; -27 = 109; -29 = 80. Final answer: 80"}
+{"id": 57, "k": 5, "gold": 91, "pred": 91, "raw": "Let's think step by step: start 80; -9 = 71; +22 = 93; -21 = 72; +22 = 94; -3 = 91. Final answer: 91"}
+{"id": 58, "k": 5, "gold": 63, "pred": 63, "raw": "Let's think step by step: start 50; -11 = 39; -29 = 10; x2 = 20; +14 = 34; +29 = 63. Final answer: 63"}
+{"id": 59, "k": 5, "gold": 58, "pred": 58, "raw": "Let's think step by step: start 47; +31 = 78; -11 = 67; -14 = 53; +18 = 71; -13 = 58.\n\nFinal answer: 58"}

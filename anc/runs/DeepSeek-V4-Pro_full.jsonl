@@ -1,0 +1,60 @@
+{"id": 0, "k": 2, "gold": 88, "pred": 88, "raw": "Let\u2019s think step by step:  \nStart with 23;  \n\u00d73 = 69;  \n+19 = 88.  \n\nFinal answer: 88"}
+{"id": 1, "k": 2, "gold": 164, "pred": 164, "raw": "Let\u2019s think step by step:  \nStart with 33 crates.  \nMultiply by 4 \u2192 33 \u00d7 4 = 132.  \nThen add 32 \u2192 132 + 32 = 164.  \n\nFinal answer: 164"}
+{"id": 2, "k": 2, "gold": 90, "pred": 90, "raw": "Let\u2019s think step by step:  \nStart with 31 boxes.  \n+19 = 50 boxes.  \n+40 = 90 boxes.  \n\nFinal answer: 90"}
+{"id": 3, "k": 2, "gold": 62, "pred": 62, "raw": "Let\u2019s think step by step:  \nStart with 89 crates.  \nRemove 8 crates \u2192 89 - 8 = 81.  \nRemove 19 more crates \u2192 81 - 19 = 62.  \n\nFinal answer: 62"}
+{"id": 4, "k": 2, "gold": 111, "pred": 111, "raw": "Let\u2019s think step by step:  \nStart with 40; \u00d73 = 120; \u22129 = 111.  \n\nFinal answer: 111"}
+{"id": 5, "k": 2, "gold": 69, "pred": 69, "raw": "Let\u2019s think step by step: start 63; +10 = 73; -4 = 69.  \nFinal answer: 69"}
+{"id": 6, "k": 2, "gold": 105, "pred": 105, "raw": "Let's think step by step:  \nStart with 97 tickets.  \nRemove 26: 97 - 26 = 71.  \nAdd 34: 71 + 34 = 105.  \n\nFinal answer: 105"}
+{"id": 7, "k": 2, "gold": 81, "pred": 101, "raw": "Let\u2019s think step by step:  \nStart with 68 books.  \n+40 = 128.  \n-27 = 101.  \n\nFinal answer: 101"}
+{"id": 8, "k": 2, "gold": 94, "pred": 94, "raw": "Let's think step by step:  \nStart with 66; +9 = 75; +19 = 94.  \nFinal answer: 94"}
+{"id": 9, "k": 2, "gold": 63, "pred": 63, "raw": "Let\u2019s think step by step:  \nStart with 49 books.  \nAdd 29: 49 + 29 = 78.  \nRemove 15: 78 - 15 = 63.  \n\nFinal answer: 63"}
+{"id": 10, "k": 2, "gold": 50, "pred": 50, "raw": "Let's think step by step:  \nStart with 40 tickets; -12 = 28; +22 = 50.  \n\nFinal answer: 50"}
+{"id": 11, "k": 2, "gold": 155, "pred": 155, "raw": "Let\u2019s think step by step:  \nStart with 29 jars.  \nMultiply by 4: 29 \u00d7 4 = 116.  \nThen add 39: 116 + 39 = 155.  \n\nFinal answer: 155"}
+{"id": 12, "k": 2, "gold": 6, "pred": 6, "raw": "Let's think step by step: start 40; -13 = 27; -21 = 6.  \nFinal answer: 6"}
+{"id": 13, "k": 2, "gold": 40, "pred": 40, "raw": "Let\u2019s think step by step:  \nStart with 48 tiles.  \nRemove 27: 48 - 27 = 21.  \nAdd 19: 21 + 19 = 40.  \n\nFinal answer: 40"}
+{"id": 14, "k": 2, "gold": 93, "pred": 93, "raw": "Let's think step by step: start 71; -3 = 68; +25 = 93.  \nFinal answer: 93"}
+{"id": 15, "k": 3, "gold": 44, "pred": 44, "raw": "Let\u2019s think step by step:  \nStart with 83 jars.  \nRemove 29: 83 - 29 = 54.  \nRemove 5: 54 - 5 = 49.  \nRemove 5: 49 - 5 = 44.  \n\nFinal answer: 44"}
+{"id": 16, "k": 3, "gold": 114, "pred": 114, "raw": "Let\u2019s go step by step:  \n\nStart: 91 crates  \nRemove 24: 91 - 24 = 67  \nRemove 29: 67 - 29 = 38  \nMultiply by 3: 38 \u00d7 3 = 114  \n\nFinal answer: 114"}
+{"id": 17, "k": 3, "gold": 133, "pred": 133, "raw": "Let\u2019s go step by step:  \nStart: 37  \nMultiply by 3: 37 \u00d7 3 = 111  \nAdd 8: 111 + 8 = 119  \nAdd 14: 119 + 14 = 133  \n\nFinal answer: 133"}
+{"id": 18, "k": 3, "gold": 66, "pred": 66, "raw": "Let\u2019s think step by step:  \nStart with 74 apples.  \n+29 = 103 apples.  \n-20 = 83 apples.  \n-17 = 66 apples.  \n\nFinal answer: 66"}
+{"id": 19, "k": 3, "gold": 98, "pred": 98, "raw": "Let\u2019s think step by step:  \nStart with 21 tiles.  \nMultiply by 4 \u2192 21 \u00d7 4 = 84.  \nAdd 39 \u2192 84 + 39 = 123.  \nRemove 25 \u2192 123 \u2212 25 = 98.  \n\nFinal answer: 98"}
+{"id": 20, "k": 3, "gold": 75, "pred": 75, "raw": "Let\u2019s think step by step:  \nStart with 34 tickets.  \nRemove 14 \u2192 34 - 14 = 20.  \nAdd 34 \u2192 20 + 34 = 54.  \nAdd 21 \u2192 54 + 21 = 75.  \n\nFinal answer: 75"}
+{"id": 21, "k": 3, "gold": 97, "pred": 97, "raw": "Let\u2019s think step by step:  \nStart with 84 apples.  \n+24 apples \u2192 84 + 24 = 108.  \n+14 apples \u2192 108 + 14 = 122.  \n-25 apples \u2192 122 - 25 = 97.  \n\nFinal answer: 97"}
+{"id": 22, "k": 3, "gold": 139, "pred": 139, "raw": "Let\u2019s go step by step:  \n\nStart: 87 tiles  \n+25 = 112  \n\u22121 = 111  \n+28 = 139  \n\nFinal answer: 139"}
+{"id": 23, "k": 3, "gold": 112, "pred": 112, "raw": "Let\u2019s go step by step:  \n\nStart: 27  \n+10 = 37  \n+36 = 73  \n+39 = 112  \n\nFinal answer: 112"}
+{"id": 24, "k": 3, "gold": 118, "pred": 118, "raw": "Let's think step by step:  \nStart with 80 apples.  \n+21 = 101 apples.  \n-7 = 94 apples.  \n+24 = 118 apples.  \n\nFinal answer: 118"}
+{"id": 25, "k": 3, "gold": 134, "pred": 134, "raw": "Let\u2019s go step by step:  \n\nStart: 67 jars  \nRemove 29: 67 \u2013 29 = 38  \nMultiply by 3: 38 \u00d7 3 = 114  \nAdd 20: 114 + 20 = 134  \n\nFinal answer: 134"}
+{"id": 26, "k": 3, "gold": 131, "pred": 131, "raw": "Let\u2019s go step by step:  \nStart: 63  \n+40 = 103  \n+19 = 122  \n+9 = 131  \n\nFinal answer: 131"}
+{"id": 27, "k": 3, "gold": 99, "pred": 99, "raw": "Let's think step by step:  \nStart with 27 jars.  \n+9 = 36 jars.  \n+26 = 62 jars.  \n+37 = 99 jars.  \n\nFinal answer: 99"}
+{"id": 28, "k": 3, "gold": 191, "pred": 191, "raw": "Let\u2019s go step by step:  \n\nStart: 82 chairs  \n+39 = 121 chairs  \n+35 = 156 chairs  \n+35 = 191 chairs  \n\nFinal answer: 191"}
+{"id": 29, "k": 3, "gold": 35, "pred": 35, "raw": "Let's think step by step:  \nStart with 32; +32 = 64; -14 = 50; -15 = 35.  \n\nFinal answer: 35"}
+{"id": 30, "k": 4, "gold": 73, "pred": 73, "raw": "Let\u2019s go step by step:  \n\nStart: 32  \n+30 = 62  \n\u201326 = 36  \n+20 = 56  \n+17 = 73  \n\nFinal answer: 73"}
+{"id": 31, "k": 4, "gold": 7, "pred": 7, "raw": "Let\u2019s go step by step:  \n\nStart: 37  \nRemove 6 \u2192 37 - 6 = 31  \nRemove 15 \u2192 31 - 15 = 16  \nAdd 9 \u2192 16 + 9 = 25  \nRemove 18 \u2192 25 - 18 = 7  \n\nFinal answer: 7"}
+{"id": 32, "k": 4, "gold": 91, "pred": 91, "raw": "Let\u2019s go step by step:  \n\nStart: 89  \n+10 = 99  \n+15 = 114  \n\u201316 = 98  \n\u20137 = 91  \n\nFinal answer: 91"}
+{"id": 33, "k": 4, "gold": 3, "pred": -7, "raw": "Let\u2019s go step by step:  \n\nStart: 41  \nRemove 1 \u2192 41 - 1 = 30  \nRemove 9 \u2192 30 - 9 = 21  \nRemove 10 \u2192 21 - 10 = 11  \nRemove 18 \u2192 11 - 18 = -7  \n\nFinal answer: -7"}
+{"id": 34, "k": 4, "gold": 156, "pred": 156, "raw": "Let\u2019s go step by step:  \n\nStart: 82  \n+17 = 99  \n-7 = 92  \n+39 = 131  \n+25 = 156  \n\nFinal answer: 156"}
+{"id": 35, "k": 4, "gold": 110, "pred": 110, "raw": "Let\u2019s go step by step:  \n\nStart: 94  \nRemove 17 \u2192 94 - 17 = 77  \nAdd 8 \u2192 77 + 8 = 85  \nAdd 16 \u2192 85 + 16 = 101  \nAdd 9 \u2192 101 + 9 = 110  \n\nFinal answer: 110"}
+{"id": 36, "k": 4, "gold": 49, "pred": 49, "raw": "Let\u2019s go step by step:  \n\nStart: 71  \n+20 = 91  \n+10 = 101  \n-22 = 79  \n-30 = 49  \n\nFinal answer: 49"}
+{"id": 37, "k": 4, "gold": 31, "pred": 31, "raw": "Let\u2019s go step by step:  \n\nStart: 60  \n+21 = 81  \n\u20135 = 76  \n\u201315 = 61  \n\u201330 = 31  \n\nFinal answer: 31"}
+{"id": 38, "k": 4, "gold": 90, "pred": 90, "raw": "Let\u2019s go step by step:  \n\nStart: 78  \n+9 = 87  \n+37 = 124  \n\u20135 = 119  \n\u201329 = 90  \n\nFinal answer: 90"}
+{"id": 39, "k": 4, "gold": 116, "pred": 116, "raw": "Let\u2019s go step by step:  \n\nStart: 67  \nRemove 6 \u2192 67 - 6 = 61  \nRemove 27 \u2192 61 - 27 = 34  \nMultiply by 4 \u2192 34 \u00d7 4 = 136  \nRemove 20 \u2192 136 - 20 = 116  \n\nFinal answer: 116"}
+{"id": 40, "k": 4, "gold": 63, "pred": 63, "raw": "Let\u2019s go step by step:  \n\nStart: 21  \nMultiply by 4: 21 \u00d7 4 = 84  \nRemove 30: 84 \u2212 30 = 54  \nAdd 13: 54 + 13 = 67  \nRemove 4: 67 \u2212 4 = 63  \n\nFinal answer: 63"}
+{"id": 41, "k": 4, "gold": 139, "pred": 139, "raw": "Let\u2019s go step by step:  \n\nStart: 90  \n+22 = 112  \n\u201320 = 92  \n+26 = 118  \n+21 = 139  \n\nFinal answer: 139"}
+{"id": 42, "k": 4, "gold": 59, "pred": 59, "raw": "Let\u2019s go step by step:  \nStart: 52  \n+10 = 62  \n\u201327 = 35  \n\u20132 = 33  \n+26 = 59  \n\nFinal answer: 59"}
+{"id": 43, "k": 4, "gold": 94, "pred": 94, "raw": "Let's think step by step:  \nStart with 53 jars.  \n+33 = 86 jars.  \n-18 = 68 jars.  \n+12 = 80 jars.  \n+14 = 94 jars.  \n\nFinal answer: 94"}
+{"id": 44, "k": 4, "gold": 121, "pred": 121, "raw": "Let\u2019s go step by step:  \n\nStart: 67  \n+32 = 99  \n+7 = 106  \n-12 = 94  \n+27 = 121  \n\nFinal answer: 121"}
+{"id": 45, "k": 5, "gold": 93, "pred": 93, "raw": "Let\u2019s go step by step:  \n\nStart: 51  \n+27 \u2192 78  \n\u201320 \u2192 58  \n+20 \u2192 78  \n+16 \u2192 94  \n\u20131 \u2192 93  \n\nFinal answer: 93"}
+{"id": 46, "k": 5, "gold": 149, "pred": 149, "raw": "Let\u2019s go step by step:  \n\nStart: 62  \nRemove 26: 62 \u2013 26 = 36  \nMultiply by 4: 36 \u00d7 4 = 144  \nAdd 22: 144 + 22 = 166  \nAdd 11: 166 + 11 = 177  \nRemove 28: 177 \u2013 28 = 149  \n\nFinal answer: 149"}
+{"id": 47, "k": 5, "gold": 97, "pred": 97, "raw": "Let\u2019s go step by step:  \n\nStart: 48  \n+34 = 82  \n-10 = 72  \n+19 = 91  \n+17 = 108  \n-11 = 97  \n\nFinal answer: 97"}
+{"id": 48, "k": 5, "gold": 143, "pred": 143, "raw": "Let\u2019s go step by step:  \n\nStart: 55  \n-21 = 34  \n\u00d73 = 102  \n-1 = 101  \n+21 = 122  \n+21 = 143  \n\nFinal answer: 143"}
+{"id": 49, "k": 5, "gold": 152, "pred": 152, "raw": "Let\u2019s go step by step:  \n\nStart: 96  \nRemove 12 \u2192 96 - 12 = 84  \nRemove 14 \u2192 84 - 14 = 70  \nAdd 29 \u2192 70 + 29 = 99  \nAdd 21 \u2192 99 + 21 = 120  \nAdd 32 \u2192 120 + 32 = 152  \n\nFinal answer: 152"}
+{"id": 50, "k": 5, "gold": 95, "pred": 95, "raw": "Let\u2019s go step by step:  \n\nStart: 88  \n+28 = 116  \n-3 = 113  \n-20 = 93  \n-22 = 71  \n+24 = 95  \n\nFinal answer: 95"}
+{"id": 51, "k": 5, "gold": 14, "pred": 14, "raw": "Let\u2019s go step by step:  \n\nStart: 72  \nRemove 13 \u2192 72 - 13 = 59  \nRemove 18 \u2192 59 - 18 = 41  \nAdd 17 \u2192 41 + 17 = 58  \nRemove 22 \u2192 58 - 22 = 36  \nRemove 22 \u2192 36 - 22 = 14  \n\nFinal answer: 14"}
+{"id": 52, "k": 5, "gold": 61, "pred": 61, "raw": "Let\u2019s go step by step:  \n\nStart: 98  \nRemove 13 \u2192 98 - 13 = 85  \nAdd 24 \u2192 85 + 24 = 109  \nRemove 7 \u2192 109 - 7 = 102  \nRemove 26 \u2192 102 - 26 = 76  \nRemove 15 \u2192 76 - 15 = 61  \n\nFinal answer: 61"}
+{"id": 53, "k": 5, "gold": 86, "pred": 86, "raw": "Let\u2019s go step by step:  \n\nStart: 47  \nRemove 26: 47 - 26 = 21  \nMultiply by 2: 21 \u00d7 2 = 42  \nAdd 23: 42 + 23 = 65  \nRemove 3: 65 - 3 = 62  \nAdd 24: 62 + 24 = 86  \n\nFinal answer: 86"}
+{"id": 54, "k": 5, "gold": 114, "pred": 114, "raw": "Let\u2019s go step by step:  \n\nStart: 38  \n+7 = 45  \n+35 = 80  \n+34 = 114  \n\u221229 = 85  \n+29 = 114  \n\nFinal answer: 114"}
+{"id": 55, "k": 5, "gold": 114, "pred": 114, "raw": "Let\u2019s go step by step:  \n\nStart: 51  \n+5 = 56  \n+32 = 88  \n+16 = 104  \n-2 = 102  \n+12 = 114  \n\nFinal answer: 114"}
+{"id": 56, "k": 5, "gold": 80, "pred": 80, "raw": "Let\u2019s go step by step:  \n\nStart: 79  \n-25 \u2192 54  \n-20 \u2192 34  \n\u00d74 \u2192 136  \n-27 \u2192 109  \n-29 \u2192 80  \n\nFinal answer: 80"}
+{"id": 57, "k": 5, "gold": 91, "pred": 91, "raw": "Let\u2019s go step by step:  \n\nStart: 80  \nRemove 9: 80 - 9 = 71  \nAdd 22: 71 + 22 = 93  \nRemove 21: 93 - 21 = 72  \nAdd 22: 72 + 22 = 94  \nRemove 3: 94 - 3 = 91  \n\nFinal answer: 91"}
+{"id": 58, "k": 5, "gold": 63, "pred": 63, "raw": "Let\u2019s go step by step:  \n\nStart: 50 chairs  \n-11 \u2192 39 chairs  \n-29 \u2192 10 chairs  \n\u00d72 \u2192 20 chairs  \n+14 \u2192 34 chairs  \n+29 \u2192 63 chairs  \n\nFinal answer: 63"}
+{"id": 59, "k": 5, "gold": 58, "pred": 58, "raw": "Let\u2019s go step by step:  \n\nStart: 47  \n+31 = 78  \n\u201311 = 67  \n\u201314 = 53  \n+18 = 71  \n\u201313 = 58  \n\nFinal answer: 58"}

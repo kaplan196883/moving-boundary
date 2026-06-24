@@ -1,0 +1,60 @@
+{"id": 0, "k": 2, "gold": 88, "pred": 88, "raw": "Start 23; x3 = 69; +19 = 88. Final answer: 88"}
+{"id": 1, "k": 2, "gold": 164, "pred": 164, "raw": "Start 33; x4 = 132; +32 = 164. Final answer: 164"}
+{"id": 2, "k": 2, "gold": 90, "pred": 90, "raw": "start 31; +19 = 50; +40 = 90. Final answer: 90"}
+{"id": 3, "k": 2, "gold": 62, "pred": 62, "raw": "Start 89; -8 = 81; -19 = 62. Final answer: 62."}
+{"id": 4, "k": 2, "gold": 111, "pred": 111, "raw": "Start 40; x3 = 120; -9 = 111.  \nFinal answer: 111"}
+{"id": 5, "k": 2, "gold": 69, "pred": 69, "raw": "start 63; +10 = 73; -4 = 69. Final answer: 69"}
+{"id": 6, "k": 2, "gold": 105, "pred": 105, "raw": "start 97; -26 = 71; +34 = 105. Final answer: 105"}
+{"id": 7, "k": 2, "gold": 81, "pred": 81, "raw": "start 68; +40 = 108; -27 = 81. Final answer: 81"}
+{"id": 8, "k": 2, "gold": 94, "pred": 94, "raw": "start 66; +9 = 75; +19 = 94. Final answer: 94"}
+{"id": 9, "k": 2, "gold": 63, "pred": 63, "raw": "start 49; +29 = 78; -15 = 63. Final answer: 63"}
+{"id": 10, "k": 2, "gold": 50, "pred": 50, "raw": "start 40; -12 = 28; +22 = 50. Final answer: 50"}
+{"id": 11, "k": 2, "gold": 155, "pred": 155, "raw": "Start 29; x4 = 116; +39 = 155.  \nFinal answer: 155"}
+{"id": 12, "k": 2, "gold": 6, "pred": 6, "raw": "Start 40; -13 = 27; -21 = 6. Final answer: 6"}
+{"id": 13, "k": 2, "gold": 40, "pred": 40, "raw": "Start with 48 tiles;  \n-27 = 21;  \n+19 = 40.  \nFinal answer: 40"}
+{"id": 14, "k": 2, "gold": 93, "pred": 93, "raw": "start 71; -3 = 68; +25 = 93. Final answer: 93"}
+{"id": 15, "k": 3, "gold": 44, "pred": 44, "raw": "Let's think step by step: start 83; -29 = 54; -5 = 49; -5 = 44.  \nFinal answer: 44"}
+{"id": 16, "k": 3, "gold": 114, "pred": 114, "raw": "Start 91; -24 = 67; -29 = 38; x3 = 114. Final answer: 114"}
+{"id": 17, "k": 3, "gold": 133, "pred": 133, "raw": "Start 37; x3 = 111; +8 = 119; +14 = 133. Final answer: 133."}
+{"id": 18, "k": 3, "gold": 66, "pred": 66, "raw": "start 74; +29 = 103; -20 = 83; -17 = 66. Final answer: 66"}
+{"id": 19, "k": 3, "gold": 98, "pred": 98, "raw": "Start with 21 tiles;  \nMultiply by 4: 21 \u00d7 4 = 84;  \nAdd 39 tiles: 84 + 39 = 123;  \nRemove 25 tiles: 123 - 25 = 98.  \n\nFinal answer: 98"}
+{"id": 20, "k": 3, "gold": 75, "pred": 75, "raw": "Start with 34;  \n-14 = 20;  \n+34 = 54;  \n+21 = 75.  \nFinal answer: 75"}
+{"id": 21, "k": 3, "gold": 97, "pred": 97, "raw": "Start 84; +24 = 108; +14 = 122; -25 = 97.  \nFinal answer: 97"}
+{"id": 22, "k": 3, "gold": 139, "pred": 139, "raw": "start 87; +25 = 112; -1 = 111; +28 = 139. Final answer: 139"}
+{"id": 23, "k": 3, "gold": 112, "pred": 112, "raw": "start 27; +10 = 37; +36 = 73; +39 = 112. Final answer: 112"}
+{"id": 24, "k": 3, "gold": 118, "pred": 118, "raw": "start 80; +21 = 101; -7 = 94; +24 = 118. Final answer: 118"}
+{"id": 25, "k": 3, "gold": 134, "pred": 134, "raw": "Start with 67 jars.  \nThen 29 jars are removed: 67 - 29 = 38.  \nThen the number of jars is multiplied by 3: 38 \u00d7 3 = 114.  \nThen 20 more jars arrive: 114 + 20 = 134.  \n\nFinal answer: 134"}
+{"id": 26, "k": 3, "gold": 131, "pred": 131, "raw": "Start 63; +40 = 103; +19 = 122; +9 = 131. Final answer: 131"}
+{"id": 27, "k": 3, "gold": 99, "pred": 99, "raw": "Start 27; +9 = 36; +26 = 62; +37 = 99.  \nFinal answer: 99"}
+{"id": 28, "k": 3, "gold": 191, "pred": 191, "raw": "Let's think step by step: start 82; +39 = 121; +35 = 156; +35 = 191. Final answer: 191."}
+{"id": 29, "k": 3, "gold": 35, "pred": 35, "raw": "Start 32; +32 = 64; -14 = 50; -15 = 35.  \nFinal answer: 35"}
+{"id": 30, "k": 4, "gold": 73, "pred": 73, "raw": "Start with 32;  \n+30 = 62;  \n-26 = 36;  \n+20 = 56;  \n+17 = 73.  \n\nFinal answer: 73"}
+{"id": 31, "k": 4, "gold": 7, "pred": 7, "raw": "Let's think step by step: start 37; -6 = 31; -15 = 16; +9 = 25; -18 = 7. Final answer: 7"}
+{"id": 32, "k": 4, "gold": 91, "pred": 91, "raw": "Start with 89;  \n+10 = 99;  \n+15 = 114;  \n-16 = 98;  \n-7 = 91.  \n\nFinal answer: 91"}
+{"id": 33, "k": 4, "gold": 3, "pred": 3, "raw": "Let's think step by step: start 41; -1 = 40; -9 = 31; -10 = 21; -18 = 3. Final answer: 3"}
+{"id": 34, "k": 4, "gold": 156, "pred": 156, "raw": "start 82; +17 = 99; -7 = 92; +39 = 131; +25 = 156. Final answer: 156"}
+{"id": 35, "k": 4, "gold": 110, "pred": 110, "raw": "Let's think step by step: start 94; -17 = 77; +8 = 85; +16 = 101; +9 = 110. Final answer: 110."}
+{"id": 36, "k": 4, "gold": 49, "pred": 49, "raw": "start 71; +20 = 91; +10 = 101; -22 = 79; -30 = 49. Final answer: 49"}
+{"id": 37, "k": 4, "gold": 31, "pred": 31, "raw": "start 60; +21 = 81; -5 = 76; -15 = 61; -30 = 31. Final answer: 31"}
+{"id": 38, "k": 4, "gold": 90, "pred": 90, "raw": "Start 78; +9 = 87; +37 = 124; -5 = 119; -29 = 90.  \nFinal answer: 90"}
+{"id": 39, "k": 4, "gold": 116, "pred": 116, "raw": "Start with 67 widgets;  \n-6 = 61;  \n-27 = 34;  \nx4 = 136;  \n-20 = 116.  \n\nFinal answer: 116"}
+{"id": 40, "k": 4, "gold": 63, "pred": 63, "raw": "Start 21; x4 = 84; -30 = 54; +13 = 67; -4 = 63.  \nFinal answer: 63"}
+{"id": 41, "k": 4, "gold": 139, "pred": 139, "raw": "Start 90; +22 = 112; -20 = 92; +26 = 118; +21 = 139.  \nFinal answer: 139"}
+{"id": 42, "k": 4, "gold": 59, "pred": 59, "raw": "Start 52; +10 = 62; -27 = 35; -2 = 33; +26 = 59.  \nFinal answer: 59"}
+{"id": 43, "k": 4, "gold": 94, "pred": 94, "raw": "Let's think step by step: start 53; +33 = 86; -18 = 68; +12 = 80; +14 = 94. Final answer: 94"}
+{"id": 44, "k": 4, "gold": 121, "pred": 121, "raw": "Start 67; +32 = 99; +7 = 106; -12 = 94; +27 = 121. Final answer: 121"}
+{"id": 45, "k": 5, "gold": 93, "pred": 93, "raw": "Start 51; +27 = 78; -20 = 58; +20 = 78; +16 = 94; -1 = 93.  \nFinal answer: 93"}
+{"id": 46, "k": 5, "gold": 149, "pred": 149, "raw": "Let's think step by step:  \nstart 62;  \n-26 = 36;  \nx4 = 144;  \n+22 = 166;  \n+11 = 177;  \n-28 = 149.  \n\nFinal answer: 149"}
+{"id": 47, "k": 5, "gold": 97, "pred": 97, "raw": "Let's think step by step:  \nstart 48;  \n+34 = 82;  \n-10 = 72;  \n+19 = 91;  \n+17 = 108;  \n-11 = 97.  \n\nFinal answer: 97"}
+{"id": 48, "k": 5, "gold": 143, "pred": 143, "raw": "Let's think step by step:  \nstart 55;  \n-21 = 34;  \nx3 = 102;  \n-1 = 101;  \n+21 = 122;  \n+21 = 143.  \n\nFinal answer: 143"}
+{"id": 49, "k": 5, "gold": 152, "pred": 152, "raw": "Let's think step by step: start 96; -12 = 84; -14 = 70; +29 = 99; +21 = 120; +32 = 152. Final answer: 152."}
+{"id": 50, "k": 5, "gold": 95, "pred": 95, "raw": "Let's think step by step:  \nstart 88;  \n+28 = 116;  \n-3 = 113;  \n-20 = 93;  \n-22 = 71;  \n+24 = 95.  \n\nFinal answer: 95"}
+{"id": 51, "k": 5, "gold": 14, "pred": 14, "raw": "Let's think step by step:  \nstart 72;  \n-13 = 59;  \n-18 = 41;  \n+17 = 58;  \n-22 = 36;  \n-22 = 14.  \n\nFinal answer: 14"}
+{"id": 52, "k": 5, "gold": 61, "pred": 61, "raw": "Let's think step by step:  \nstart 98;  \n-13 = 85;  \n+24 = 109;  \n-7 = 102;  \n-26 = 76;  \n-15 = 61.  \n\nFinal answer: 61"}
+{"id": 53, "k": 5, "gold": 86, "pred": 86, "raw": "Let's think step by step:  \nstart 47;  \n-26 = 21;  \nx2 = 42;  \n+23 = 65;  \n-3 = 62;  \n+24 = 86.  \n\nFinal answer: 86"}
+{"id": 54, "k": 5, "gold": 114, "pred": 114, "raw": "Start with 38;  \n+7 = 45;  \n+35 = 80;  \n+34 = 114;  \n-29 = 85;  \n+29 = 114.  \n\nFinal answer: 114"}
+{"id": 55, "k": 5, "gold": 114, "pred": 114, "raw": "Start 51; +5 = 56; +32 = 88; +16 = 104; -2 = 102; +12 = 114.  \nFinal answer: 114"}
+{"id": 56, "k": 5, "gold": 80, "pred": 80, "raw": "Let's think step by step:  \nStart with 79 apples.  \nThen 25 apples are removed: 79 - 25 = 54.  \nThen 20 apples are removed: 54 - 20 = 34.  \nThen the number of apples is multiplied by 4: 34 \u00d7 4 = 136.  \nThen 27 apples are removed: 136 - 27 = 109.  \nThen 29 apples are removed: 109 - 29 = 80.  \n\nFinal answer: 80"}
+{"id": 57, "k": 5, "gold": 91, "pred": 91, "raw": "Let's think step by step: start 80; -9 = 71; +22 = 93; -21 = 72; +22 = 94; -3 = 91.  \nFinal answer: 91"}
+{"id": 58, "k": 5, "gold": 63, "pred": 63, "raw": "Let's think step by step:  \nstart 50;  \n-11 = 39;  \n-29 = 10;  \nx2 = 20;  \n+14 = 34;  \n+29 = 63.  \n\nFinal answer: 63"}
+{"id": 59, "k": 5, "gold": 58, "pred": 58, "raw": "Let's think step by step:  \nstart 47;  \n+31 = 78;  \n-11 = 67;  \n-14 = 53;  \n+18 = 71;  \n-13 = 58.  \n\nFinal answer: 58"}

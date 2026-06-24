@@ -1,0 +1,60 @@
+{"id": 0, "k": 2, "gold": 88, "pred": 88, "raw": "Let's think step by step: start 23; x3 = 69; +19 = 88. Final answer: 88"}
+{"id": 1, "k": 2, "gold": 164, "pred": 164, "raw": "Start: 33 crates.\nMultiply by 4: 33 \u00d7 4 = 132 crates.\nAdd 32 crates: 132 + 32 = 164 crates.\nFinal answer: 164"}
+{"id": 2, "k": 2, "gold": 90, "pred": 90, "raw": "Start with 31 boxes.  \nAdd 19 boxes: 31 + 19 = 50.  \nAdd 40 boxes: 50 + 40 = 90.  \n\nFinal answer: 90"}
+{"id": 3, "k": 2, "gold": 62, "pred": 62, "raw": "Start with 89 crates.  \nRemove 8 crates: 89 - 8 = 81.  \nRemove 19 crates: 81 - 19 = 62.  \nFinal answer: 62"}
+{"id": 4, "k": 2, "gold": 111, "pred": 111, "raw": "Start: 40 boxes.\nMultiply by 3: 40 \u00d7 3 = 120 boxes.\nRemove 9 boxes: 120 - 9 = 111 boxes.\nFinal answer: 111"}
+{"id": 5, "k": 2, "gold": 69, "pred": 69, "raw": "Let's think step by step: start 63; +10 = 73; -4 = 69. Final answer: 69"}
+{"id": 6, "k": 2, "gold": 105, "pred": 105, "raw": "Start with 97 tickets.  \nRemove 26 tickets: 97 - 26 = 71.  \nAdd 34 tickets: 71 + 34 = 105.  \n\nFinal answer: 105"}
+{"id": 7, "k": 2, "gold": 81, "pred": 81, "raw": "Let's think step by step: start 68; +40 = 108; -27 = 81. Final answer: 81"}
+{"id": 8, "k": 2, "gold": 94, "pred": 94, "raw": "Let's think step by step: start 66; +9 = 75; +19 = 94. Final answer: 94"}
+{"id": 9, "k": 2, "gold": 63, "pred": 63, "raw": "Let's think step by step: start 49; +29 = 78; -15 = 63. Final answer: 63"}
+{"id": 10, "k": 2, "gold": 50, "pred": 50, "raw": "Start with 40 tickets.  \nRemove 12 tickets: 40 - 12 = 28.  \nAdd 22 tickets: 28 + 22 = 50.  \nFinal answer: 50"}
+{"id": 11, "k": 2, "gold": 155, "pred": 155, "raw": "Start with 29 jars.  \nMultiply by 4: 29 \u00d7 4 = 116 jars.  \nAdd 39 jars: 116 + 39 = 155 jars.  \n\nFinal answer: 155"}
+{"id": 12, "k": 2, "gold": 6, "pred": 6, "raw": "Start with 40 widgets.  \nAfter removing 13: 40 - 13 = 27.  \nAfter removing 21: 27 - 21 = 6.  \nFinal answer: 6"}
+{"id": 13, "k": 2, "gold": 40, "pred": 40, "raw": "Start with 48 tiles.  \nRemove 27 tiles: 48 - 27 = 21 tiles.  \nAdd 19 tiles: 21 + 19 = 40 tiles.  \n\nFinal answer: 40"}
+{"id": 14, "k": 2, "gold": 93, "pred": 93, "raw": "Start with 71 tickets.  \nRemove 3 tickets: 71 - 3 = 68.  \nAdd 25 tickets: 68 + 25 = 93.  \n\nFinal answer: 93"}
+{"id": 15, "k": 3, "gold": 44, "pred": 44, "raw": "Start with 83 jars.  \nFirst removal: 83 - 29 = 54 jars.  \nSecond removal: 54 - 5 = 49 jars.  \nThird removal: 49 - 5 = 44 jars.  \n\nFinal answer: 44"}
+{"id": 16, "k": 3, "gold": 114, "pred": 114, "raw": "Start: 91 crates.\nAfter removing 24 crates: 91 - 24 = 67.\nAfter removing 29 crates: 67 - 29 = 38.\nAfter multiplying by 3: 38 \u00d7 3 = 114.\nFinal answer: 114"}
+{"id": 17, "k": 3, "gold": 133, "pred": 133, "raw": "Start with 37 widgets.  \nMultiply by 3: 37 \u00d7 3 = 111.  \nAdd 8 widgets: 111 + 8 = 119.  \nAdd 14 widgets: 119 + 14 = 133.  \n\nFinal answer: 133"}
+{"id": 18, "k": 3, "gold": 66, "pred": 66, "raw": "Let's think step by step: start 74; +29 = 103; -20 = 83; -17 = 66. Final answer: 66"}
+{"id": 19, "k": 3, "gold": 98, "pred": 98, "raw": "Let's think step by step: start 21; x4 = 84; +39 = 123; -25 = 98. Final answer: 98"}
+{"id": 20, "k": 3, "gold": 75, "pred": 75, "raw": "Start with 34 tickets.  \nRemove 14 tickets: 34 - 14 = 20.  \nAdd 34 tickets: 20 + 34 = 54.  \nAdd 21 tickets: 54 + 21 = 75.  \n\nFinal answer: 75"}
+{"id": 21, "k": 3, "gold": 97, "pred": 97, "raw": "Let's think step by step: start 84; +24 = 108; +14 = 122; -25 = 97. Final answer: 97"}
+{"id": 22, "k": 3, "gold": 139, "pred": 139, "raw": "Start: 87 tiles.\n+25 tiles arrive: 87 + 25 = 112.\n-1 tile removed: 112 - 1 = 111.\n+28 tiles arrive: 111 + 28 = 139.\nFinal answer: 139"}
+{"id": 23, "k": 3, "gold": 112, "pred": 112, "raw": "Start with 27 widgets.  \nAdd 10: 27 + 10 = 37.  \nAdd 36: 37 + 36 = 73.  \nAdd 39: 73 + 39 = 112.  \n\nFinal answer: 112"}
+{"id": 24, "k": 3, "gold": 118, "pred": 118, "raw": "Start with 80 apples.  \nAdd 21 apples: 80 + 21 = 101.  \nRemove 7 apples: 101 - 7 = 94.  \nAdd 24 apples: 94 + 24 = 118.  \n\nFinal answer: 118"}
+{"id": 25, "k": 3, "gold": 134, "pred": 134, "raw": "Start with 67 jars.  \nRemove 29 jars: 67 - 29 = 38 jars.  \nMultiply by 3: 38 \u00d7 3 = 114 jars.  \nAdd 20 jars: 114 + 20 = 134 jars.  \n\nFinal answer: 134"}
+{"id": 26, "k": 3, "gold": 131, "pred": 131, "raw": "Let's think step by step: start 63; +40 = 103; +19 = 122; +9 = 131. Final answer: 131"}
+{"id": 27, "k": 3, "gold": 99, "pred": 99, "raw": "Start with 27 jars.  \nAdd 9 jars: 27 + 9 = 36.  \nAdd 26 jars: 36 + 26 = 62.  \nAdd 37 jars: 62 + 37 = 99.  \n\nFinal answer: 99"}
+{"id": 28, "k": 3, "gold": 191, "pred": 191, "raw": "Let's think step by step: start 82; +39 = 121; +35 = 156; +35 = 191. Final answer: 191"}
+{"id": 29, "k": 3, "gold": 35, "pred": 35, "raw": "Let's think step by step: start 32; +32 = 64; -14 = 50; -15 = 35. Final answer: 35"}
+{"id": 30, "k": 4, "gold": 73, "pred": 73, "raw": "Start: 32 boxes.  \n+30 boxes arrive: 32 + 30 = 62.  \n-26 boxes removed: 62 - 26 = 36.  \n+20 boxes arrive: 36 + 20 = 56.  \n+17 boxes arrive: 56 + 17 = 73.  \n\nFinal answer: 73"}
+{"id": 31, "k": 4, "gold": 7, "pred": 7, "raw": "Start with 37 cards.  \nRemove 6 cards: 37 - 6 = 31.  \nRemove 15 cards: 31 - 15 = 16.  \nAdd 9 cards: 16 + 9 = 25.  \nRemove 18 cards: 25 - 18 = 7.  \n\nFinal answer: 7"}
+{"id": 32, "k": 4, "gold": 91, "pred": 91, "raw": "Let's think step by step: start 89; +10 = 99; +15 = 114; -16 = 98; -7 = 91. Final answer: 91"}
+{"id": 33, "k": 4, "gold": 3, "pred": 3, "raw": "Start with 41 boxes.  \nRemove 1 box: 41 - 1 = 40.  \nRemove 9 boxes: 40 - 9 = 31.  \nRemove 10 boxes: 31 - 10 = 21.  \nRemove 18 boxes: 21 - 18 = 3.  \n\nFinal answer: 3"}
+{"id": 34, "k": 4, "gold": 156, "pred": 156, "raw": "Start: 82  \n+17 = 99  \n-7 = 92  \n+39 = 131  \n+25 = 156  \n\nFinal answer: 156"}
+{"id": 35, "k": 4, "gold": 110, "pred": 110, "raw": "Let's think step by step: start 94; -17 = 77; +8 = 85; +16 = 101; +9 = 110. Final answer: 110"}
+{"id": 36, "k": 4, "gold": 49, "pred": 49, "raw": "Start: 71  \n+20 = 91  \n+10 = 101  \n-22 = 79  \n-30 = 49  \n\nFinal answer: 49"}
+{"id": 37, "k": 4, "gold": 31, "pred": 31, "raw": "Start with 60 widgets.  \nAdd 21 widgets: 60 + 21 = 81.  \nRemove 5 widgets: 81 - 5 = 76.  \nRemove 15 widgets: 76 - 15 = 61.  \nRemove 30 widgets: 61 - 30 = 31.  \n\nFinal answer: 31"}
+{"id": 38, "k": 4, "gold": 90, "pred": 90, "raw": "Let's think step by step: start 78; +9 = 87; +37 = 124; -5 = 119; -29 = 90. Final answer: 90"}
+{"id": 39, "k": 4, "gold": 116, "pred": 116, "raw": "Start with 67 widgets.  \nRemove 6 widgets: 67 - 6 = 61.  \nRemove 27 widgets: 61 - 27 = 34.  \nMultiply by 4: 34 \u00d7 4 = 136.  \nRemove 20 widgets: 136 - 20 = 116.  \n\nFinal answer: 116"}
+{"id": 40, "k": 4, "gold": 63, "pred": 63, "raw": "Start with 21 tiles.  \nMultiply by 4: 21 \u00d7 4 = 84 tiles.  \nRemove 30 tiles: 84 - 30 = 54 tiles.  \n13 more tiles arrive: 54 + 13 = 67 tiles.  \nRemove 4 tiles: 67 - 4 = 63 tiles.  \n\nFinal answer: 63"}
+{"id": 41, "k": 4, "gold": 139, "pred": 139, "raw": "Start: 90 crates.  \n+22 crates arrive: 90 + 22 = 112.  \n-20 crates removed: 112 - 20 = 92.  \n+26 crates arrive: 92 + 26 = 118.  \n+21 crates arrive: 118 + 21 = 139.  \n\nFinal answer: 139"}
+{"id": 42, "k": 4, "gold": 59, "pred": 59, "raw": "Start with 52 cards.  \nAdd 10 cards: 52 + 10 = 62.  \nRemove 27 cards: 62 - 27 = 35.  \nRemove 2 cards: 35 - 2 = 33.  \nAdd 26 cards: 33 + 26 = 59.  \n\nFinal answer: 59"}
+{"id": 43, "k": 4, "gold": 94, "pred": 94, "raw": "Start: 53 jars.  \n+33 jars arrive: 53 + 33 = 86.  \n-18 jars removed: 86 - 18 = 68.  \n+12 jars arrive: 68 + 12 = 80.  \n+14 jars arrive: 80 + 14 = 94.  \n\nFinal answer: 94"}
+{"id": 44, "k": 4, "gold": 121, "pred": 121, "raw": "Start: 67  \n+32 = 99  \n+7 = 106  \n-12 = 94  \n+27 = 121  \n\nFinal answer: 121"}
+{"id": 45, "k": 5, "gold": 93, "pred": 93, "raw": "Start: 51 jars.\n+27 jars arrive: 51 + 27 = 78.\n-20 jars removed: 78 - 20 = 58.\n+20 jars arrive: 58 + 20 = 78.\n+16 jars arrive: 78 + 16 = 94.\n-1 jar removed: 94 - 1 = 93.\n\nFinal answer: 93"}
+{"id": 46, "k": 5, "gold": 149, "pred": 149, "raw": "Start: 62 crates.\n- 26 crates removed: 62 - 26 = 36.\n- Multiply by 4: 36 \u00d7 4 = 144.\n- 22 crates arrive: 144 + 22 = 166.\n- 11 crates arrive: 166 + 11 = 177.\n- 28 crates removed: 177 - 28 = 149.\n\nFinal answer: 149"}
+{"id": 47, "k": 5, "gold": 97, "pred": 97, "raw": "Start: 48  \n+34 = 82  \n-10 = 72  \n+19 = 91  \n+17 = 108  \n-11 = 97  \n\nFinal answer: 97"}
+{"id": 48, "k": 5, "gold": 143, "pred": 143, "raw": "Start: 55 books.\n- 21 books removed: 55 - 21 = 34.\n- Multiply by 3: 34 \u00d7 3 = 102.\n- 1 book removed: 102 - 1 = 101.\n- 21 books arrive: 101 + 21 = 122.\n- 21 books arrive: 122 + 21 = 143.\n\nFinal answer: 143"}
+{"id": 49, "k": 5, "gold": 152, "pred": 152, "raw": "Start: 96 books.  \n- 12 books removed: 96 - 12 = 84.  \n- 14 books removed: 84 - 14 = 70.  \n- 29 books arrive: 70 + 29 = 99.  \n- 21 books arrive: 99 + 21 = 120.  \n- 32 books arrive: 120 + 32 = 152.  \n\nFinal answer: 152"}
+{"id": 50, "k": 5, "gold": 95, "pred": 95, "raw": "Start: 88 tiles.  \n+28 tiles arrive: 88 + 28 = 116.  \n-3 tiles removed: 116 - 3 = 113.  \n-20 tiles removed: 113 - 20 = 93.  \n-22 tiles removed: 93 - 22 = 71.  \n+24 tiles arrive: 71 + 24 = 95.  \n\nFinal answer: 95"}
+{"id": 51, "k": 5, "gold": 14, "pred": 14, "raw": "Let's think step by step: start 72; -13 = 59; -18 = 41; +17 = 58; -22 = 36; -22 = 14. Final answer: 14"}
+{"id": 52, "k": 5, "gold": 61, "pred": 61, "raw": "Start with 98 apples.  \nRemove 13: 98 - 13 = 85.  \nAdd 24: 85 + 24 = 109.  \nRemove 7: 109 - 7 = 102.  \nRemove 26: 102 - 26 = 76.  \nRemove 15: 76 - 15 = 61.  \n\nFinal answer: 61"}
+{"id": 53, "k": 5, "gold": 86, "pred": 86, "raw": "Start: 47 cards.\n- 26 cards removed: 47 - 26 = 21.\n- Number of cards multiplied by 2: 21 \u00d7 2 = 42.\n- 23 more cards arrive: 42 + 23 = 65.\n- 3 cards removed: 65 - 3 = 62.\n- 24 more cards arrive: 62 + 24 = 86.\n\nFinal answer: 86"}
+{"id": 54, "k": 5, "gold": 114, "pred": 114, "raw": "Let's think step by step: start 38; +7 = 45; +35 = 80; +34 = 114; -29 = 85; +29 = 114. Final answer: 114"}
+{"id": 55, "k": 5, "gold": 114, "pred": 114, "raw": "Start with 51 bottles.  \nAdd 5: 51 + 5 = 56.  \nAdd 32: 56 + 32 = 88.  \nAdd 16: 88 + 16 = 104.  \nRemove 2: 104 - 2 = 102.  \nAdd 12: 102 + 12 = 114.  \n\nFinal answer: 114"}
+{"id": 56, "k": 5, "gold": 80, "pred": 80, "raw": "Let's think step by step:\n\nStart: 79 apples  \nAfter removing 25: 79 - 25 = 54  \nAfter removing 20: 54 - 20 = 34  \nAfter multiplying by 4: 34 \u00d7 4 = 136  \nAfter removing 27: 136 - 27 = 109  \nAfter removing 29: 109 - 29 = 80  \n\nFinal answer: 80"}
+{"id": 57, "k": 5, "gold": 91, "pred": 91, "raw": "Let's think step by step: start 80; -9 = 71; +22 = 93; -21 = 72; +22 = 94; -3 = 91. Final answer: 91"}
+{"id": 58, "k": 5, "gold": 63, "pred": 63, "raw": "Start with 50 chairs.  \n- 11 chairs are removed: 50 - 11 = 39.  \n- 29 chairs are removed: 39 - 29 = 10.  \n- Number of chairs is multiplied by 2: 10 \u00d7 2 = 20.  \n- 14 more chairs arrive: 20 + 14 = 34.  \n- 29 more chairs arrive: 34 + 29 = 63.  \n\nFinal answer: 63"}
+{"id": 59, "k": 5, "gold": 58, "pred": 58, "raw": "Start with 47 apples.\nAdd 31: 47 + 31 = 78.\nRemove 11: 78 - 11 = 67.\nRemove 14: 67 - 14 = 53.\nAdd 18: 53 + 18 = 71.\nRemove 13: 71 - 13 = 58.\n\nFinal answer: 58"}

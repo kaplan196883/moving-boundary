@@ -1,0 +1,19 @@
+{
+  "repo": "openai/gpt-oss-20b",
+  "revision_sha": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "vllm": "0.10.1.1",
+  "by_effort": {
+    "low": {
+      "acc_full": 1.0,
+      "acc_ablated": 1.0,
+      "I": 1.0,
+      "preamble_has_effort": true
+    },
+    "high": {
+      "acc_full": 1.0,
+      "acc_ablated": 1.0,
+      "I": 1.0,
+      "preamble_has_effort": true
+    }
+  }
+}

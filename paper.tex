@@ -1,0 +1,709 @@
+\documentclass{article}
+
+% --- Inline preprint look (formerly Kourgeorge arxiv.sty) --------------------
+% We inline geometry + fancyhdr + Times font directly so the source ships
+% with no \usepackage{arxiv} dependency. This is a hard requirement for
+% LaTeXML / arXiv HTML conversion: arxiv.sty's @-redefinitions and
+% \AtBeginDocument{\newgeometry{...}} sequence don't reliably translate.
+
+% Encoding
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Letter-paper, 6.5x9in text area (matches the prior arxiv.sty default)
+\usepackage[letterpaper, textheight=9in, textwidth=6.5in,
+            top=1in, headheight=14pt, headsep=25pt, footskip=30pt]{geometry}
+
+% Times-family fonts (matches prior arxiv.sty default)
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\sfdefault}{phv}
+
+% Tighter widow/orphan handling
+\widowpenalty=10000
+\clubpenalty=10000
+\flushbottom
+
+% Math
+\usepackage{amsmath, amssymb, amsthm}
+
+% Tables / figures
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[section]{placeins}
+\usepackage{footnote}    % savenotes env: lets \footnote work inside captions
+\makesavenoteenv{figure}
+\captionsetup{font=small,labelfont=bf}
+
+% Fancy header with "A Preprint" rhead, short-title chead, page cfoot
+\usepackage{fancyhdr}
+\makeatletter
+\newcommand{\headeright}{A Preprint}
+\newcommand{\shorttitle}{\@title}
+\makeatother
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyheadoffset{0pt}
+\rhead{\scshape \footnotesize \headeright}
+\chead{\shorttitle}
+\cfoot{\thepage}
+
+% \keywords{...}: rendered just below the abstract, with \and as separator.
+% Formerly provided by arxiv.sty. Inlined here so the source has no
+% external .sty dependency.
+\providecommand{\keywords}[1]{%
+  \par\addvspace\medskipamount
+  {\rightskip=0pt plus1cm%
+   \def\and{\ifhmode\unskip\nobreak\fi\ \ensuremath{\cdot}\ }%
+   \noindent\textbf{\textit{Keywords}}\enspace\ignorespaces#1\par}%
+}
+
+% Microtype protrusion / expansion (works with Times via T1)
+\usepackage{microtype}
+
+% Lists
+\usepackage{enumitem}
+
+% Citations + hyperlinks (natbib MUST load before hyperref)
+\usepackage{natbib}
+\usepackage{hyperref}
+
+% ORCID logo + hyperlinked iD next to author name. Falls back gracefully
+% if the package is missing — pdflatex will warn but not error.
+\usepackage{orcidlink}
+
+% Allow LaTeX more flexibility in line-breaking: long file paths
+% inside \texttt{...} (e.g. data/aggregated/.../scatter.png) are
+% otherwise unbreakable and trigger Overfull \hbox warnings + visible
+% margin overflow. \emergencystretch gives the typesetter up to 3em
+% of extra glue per line as a last resort.
+\setlength{\emergencystretch}{3em}
+\tolerance=1000
+
+% Wide-table support: tabularx provides the X column type which
+% wraps long prose-content cells to fit within \textwidth instead of
+% pushing the table off the right margin. Define a ragged-right
+% variant Y — without it, default X is justified and cells with
+% unbreakable runs (\texttt{...}, URLs, long camelCase) can still
+% trigger "Overfull hbox in alignment" warnings.
+\usepackage{tabularx}
+\usepackage{array}    % \arraybackslash
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\usepackage{etoolbox}    % for \ifstrempty
+
+% Code / ASCII-art wrappers (LaTeXML-friendly mdframed-based replacements;
+% formerly tcolorbox+TikZ, dropped for arXiv HTML compatibility). Both
+% render at \footnotesize with a thin left rule and a subtle gray
+% background. Both support an optional [caption] argument rendered as
+% italic small-caps above the block.
+\usepackage{mdframed}
+\definecolor{codebg}{gray}{0.965}
+\definecolor{coderule}{gray}{0.55}
+\mdfdefinestyle{codestyle}{%
+  backgroundcolor=codebg,
+  linecolor=coderule,
+  linewidth=0pt,
+  leftline=true,
+  innerleftmargin=8pt,
+  innerrightmargin=4pt,
+  innertopmargin=4pt,
+  innerbottommargin=4pt,
+  skipabove=4pt,
+  skipbelow=4pt
+}
+\newenvironment{codeblock}[1][]{%
+  \par\addvspace{2pt}%
+  \ifstrempty{#1}{}{\noindent\textit{\small #1}\par\nobreak\addvspace{2pt}}%
+  \begingroup\footnotesize\begin{mdframed}[style=codestyle]%
+}{%
+  \end{mdframed}\endgroup\par%
+}
+\newenvironment{asciiblock}[1][]{%
+  \par\addvspace{2pt}%
+  \ifstrempty{#1}{}{\noindent\textit{\small #1}\par\nobreak\addvspace{2pt}}%
+  \begingroup\footnotesize\begin{mdframed}[style=codestyle]%
+}{%
+  \end{mdframed}\endgroup\par%
+}
+
+% Centered downward arrow used for vertical flow diagrams (formerly
+% \tikz...Stealth, replaced with text $\downarrow$ for LaTeXML).
+\newcommand{\flowarrow}{%
+  \par\addvspace{2pt}%
+  {\centering\large$\downarrow$\par}%
+  \addvspace{2pt}%
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  breaklinks=true,
+}
+
+% Map common Unicode characters that appear in the source markdown
+% (math/typographic) to LaTeX-safe substitutes for pdflatex.
+\usepackage{newunicodechar}
+\newunicodechar{−}{$-$}    % U+2212 minus
+\newunicodechar{×}{$\times$}
+\newunicodechar{÷}{$\div$}
+\newunicodechar{±}{$\pm$}
+\newunicodechar{≈}{$\approx$}
+\newunicodechar{≠}{$\neq$}
+\newunicodechar{≤}{$\leq$}
+\newunicodechar{≥}{$\geq$}
+\newunicodechar{∈}{$\in$}
+\newunicodechar{∉}{$\notin$}
+\newunicodechar{∞}{$\infty$}
+\newunicodechar{α}{$\alpha$}
+\newunicodechar{β}{$\beta$}
+\newunicodechar{γ}{$\gamma$}
+\newunicodechar{δ}{$\delta$}
+\newunicodechar{ε}{$\varepsilon$}
+\newunicodechar{ζ}{$\zeta$}
+\newunicodechar{η}{$\eta$}
+\newunicodechar{θ}{$\theta$}
+\newunicodechar{κ}{$\kappa$}
+\newunicodechar{λ}{$\lambda$}
+\newunicodechar{μ}{$\mu$}
+\newunicodechar{π}{$\pi$}
+\newunicodechar{ρ}{$\rho$}
+\newunicodechar{σ}{$\sigma$}
+\newunicodechar{τ}{$\tau$}
+\newunicodechar{φ}{$\varphi$}
+\newunicodechar{χ}{$\chi$}
+\newunicodechar{ψ}{$\psi$}
+\newunicodechar{ω}{$\omega$}
+\newunicodechar{Δ}{$\Delta$}
+\newunicodechar{Σ}{$\Sigma$}
+\newunicodechar{Π}{$\Pi$}
+\newunicodechar{Ω}{$\Omega$}
+\newunicodechar{Ψ}{$\Psi$}
+\newunicodechar{ℝ}{$\mathbb{R}$}
+\newunicodechar{ℕ}{$\mathbb{N}$}
+\newunicodechar{ℤ}{$\mathbb{Z}$}
+\newunicodechar{·}{$\cdot$}
+\newunicodechar{…}{\ldots}
+\newunicodechar{—}{---}     % em dash
+\newunicodechar{–}{--}      % en dash
+\newunicodechar{‘}{`}
+\newunicodechar{’}{'}
+\newunicodechar{“}{``}
+\newunicodechar{”}{''}
+\newunicodechar{§}{\S}
+\newunicodechar{ℓ}{$\ell$}
+\newunicodechar{✓}{\checkmark}
+\newunicodechar{✗}{$\times$}
+\newunicodechar{🟢}{}
+\newunicodechar{🟡}{}
+\newunicodechar{⏸}{}
+\newunicodechar{⇒}{$\Rightarrow$}
+\newunicodechar{⇐}{$\Leftarrow$}
+\newunicodechar{⇔}{$\Leftrightarrow$}
+\newunicodechar{→}{$\to$}
+\newunicodechar{←}{$\leftarrow$}
+\newunicodechar{↔}{$\leftrightarrow$}
+\newunicodechar{↑}{$\uparrow$}
+\newunicodechar{↓}{$\downarrow$}
+\newunicodechar{∂}{$\partial$}
+\newunicodechar{∇}{$\nabla$}
+\newunicodechar{∼}{$\sim$}
+\newunicodechar{∝}{$\propto$}
+\newunicodechar{⊂}{$\subset$}
+\newunicodechar{⊃}{$\supset$}
+\newunicodechar{⊆}{$\subseteq$}
+\newunicodechar{⊇}{$\supseteq$}
+\newunicodechar{∪}{$\cup$}
+\newunicodechar{∩}{$\cap$}
+\newunicodechar{∅}{$\emptyset$}
+\newunicodechar{∀}{$\forall$}
+\newunicodechar{∃}{$\exists$}
+\newunicodechar{∧}{$\wedge$}
+\newunicodechar{∨}{$\vee$}
+\newunicodechar{¬}{$\neg$}
+\newunicodechar{∑}{$\sum$}
+\newunicodechar{∏}{$\prod$}
+\newunicodechar{∫}{$\int$}
+\newunicodechar{√}{$\sqrt{}$}
+\newunicodechar{ℓ}{$\ell$}
+\newunicodechar{†}{$\dagger$}
+\newunicodechar{‡}{$\ddagger$}
+\newunicodechar{°}{$^{\circ}$}
+\newunicodechar{²}{$^2$}
+\newunicodechar{³}{$^3$}
+\newunicodechar{¹}{$^1$}
+\newunicodechar{½}{$\frac{1}{2}$}
+\newunicodechar{¼}{$\frac{1}{4}$}
+\newunicodechar{¾}{$\frac{3}{4}$}
+\newunicodechar{⌈}{$\lceil$}
+\newunicodechar{⌉}{$\rceil$}
+\newunicodechar{⌊}{$\lfloor$}
+\newunicodechar{⌋}{$\rfloor$}
+\newunicodechar{⟨}{$\langle$}
+\newunicodechar{⟩}{$\rangle$}
+\newunicodechar{‖}{$\|$}
+\newunicodechar{∥}{$\|$}
+\newunicodechar{‐}{-}
+\newunicodechar{‑}{-}
+\newunicodechar{ᵀ}{$^{\top}$}
+\newunicodechar{·}{$\cdot$}
+\newunicodechar{‹}{$<$}
+\newunicodechar{›}{$>$}
+\newunicodechar{«}{``}
+\newunicodechar{»}{''}
+\newunicodechar{ι}{$\iota$}
+\newunicodechar{ν}{$\nu$}
+\newunicodechar{ξ}{$\xi$}
+\newunicodechar{ο}{o}
+\newunicodechar{Φ}{$\Phi$}
+\newunicodechar{Λ}{$\Lambda$}
+\newunicodechar{Θ}{$\Theta$}
+\newunicodechar{Γ}{$\Gamma$}
+\newunicodechar{Ξ}{$\Xi$}
+\newunicodechar{Υ}{$\Upsilon$}
+\newunicodechar{Β}{B}
+\newunicodechar{ⁿ}{$^{n}$}
+\newunicodechar{₀}{$_0$}
+\newunicodechar{₁}{$_1$}
+\newunicodechar{₂}{$_2$}
+\newunicodechar{₃}{$_3$}
+\newunicodechar{₄}{$_4$}
+\newunicodechar{₅}{$_5$}
+\newunicodechar{ᵢ}{$_i$}
+\newunicodechar{ⱼ}{$_j$}
+\newunicodechar{ₜ}{$_t$}
+\newunicodechar{₊}{$_+$}
+\newunicodechar{₋}{$_-$}
+\newunicodechar{∘}{$\circ$}
+\newunicodechar{⊗}{$\otimes$}
+\newunicodechar{⊕}{$\oplus$}
+\newunicodechar{≡}{$\equiv$}
+
+
+% Theorem environments for Lemma 1, Corollaries 1 & 2, Conjecture 1.
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}{Conjecture}
+
+% --- title block ----------------------------------------------------------
+\title{The Moving Boundary\\[2pt]
+       \large\itshape Mapping Where Agentic Capabilities Live,\\
+       \large\itshape and How They Migrate from Harness to Weights}
+
+\renewcommand{\shorttitle}{The Moving Boundary}
+
+\author{Pawel Kaplanski~\orcidlink{0000-0003-2223-0870}\\{}Kaplanski AI Lab\\\texttt{pawel@kaplanski.ai}}
+\date{\today}
+
+\hypersetup{
+  pdftitle={The Moving Boundary: How the Agentic Loop Migrates from Harness to Weights},
+  pdfsubject={cs.AI, cs.SE, cs.CL},
+  pdfauthor={Pawel Kaplanski},
+  pdfkeywords={LLM agents, agentic loop, reinforcement learning,
+    mixture-of-experts, conditional computation, AI forecasting,
+    software systems},
+}
+
+\begin{document}
+\maketitle
+
+\keywords{LLM agents \and agentic loop \and reinforcement learning
+  \and mixture-of-experts \and conditional computation
+  \and AI forecasting \and software systems}
+
+\begin{abstract}
+Each generation of large language model (LLM) agents quietly deletes scaffolding the previous generation required: decode-time search gave way to trained reasoning, and hand-written tool harnesses gave way to learned tool use. These are usually told as separate success stories. We argue they are instances of one process, the migration of control policy from explicit orchestration into learned model behavior, but that the process has been described with a misleadingly linear vocabulary. Rather than a single staged ladder, we offer a \textit{map}. Every agentic capability is placed on two dimensions: the \textbf{capability family} (reasoning, tool use, context management, routing, multi-agent coordination) and the \textbf{register} where its control policy currently lives (model weights, client harness, server harness, a separate learned controller, or not-yet-built). Each placement is then tagged by the \textbf{evidence} that supports it (behavioral ablation, source audit, training paper, or vendor claim). The often-claimed harness-to-weights "trajectory" becomes a \textit{trend read off the map}, not an a-priori axis, and we are explicit about where it holds and where it does not. We make three contributions. The first is a register map with an evidence discipline that says what kind of claim each register admits. The second is a performance-retention \textit{ablation} metric, which we instantiate by measuring it for multi-step reasoning across 30 models: the same capability is scaffold-dependent in small models and survives scaffold removal in reasoning-trained ones, a register difference that is measured rather than asserted. On hosted, opaque endpoints the metric separates the removable client scaffold from the served stack but cannot, by itself, distinguish the weights from a hidden server scaffold. We close that gap by also measuring eighteen \textbf{open-weight} models — whose public weights make each score a reproducible W-\textit{proxy} — and, because a hosted "open" endpoint is still an opaque stack, by \textit{strictly} identifying the weights register only for representative high- and low-scoring cases, re-run on a \textit{raw, self-hosted inference stack we control}. There the metric tracks reasoning-training rather than scale: a 20B open reasoning model retains the capability fully while 70B and 671B non-reasoning models do not. The third is an audit of one shipped agent's publicly-distributed client (Claude Code), anchored to strings and behavior recoverable from its npm bundle, whose scope, client-only and single-vendor, we state as a hard limit rather than a hedge. We separate what migrates (the control policy) from what does not (the world-facing substrate), identify environment construction as the dominant enabling factor for migration, and show that the one capability moving \textit{outward} rather than inward, multi-agent coordination, is the framework's genuine open question rather than its capstone.
+\end{abstract}
+
+
+
+\section{Introduction}
+
+\subsection{The disappearing scaffold}
+
+Two years ago, getting reliable multi-step reasoning out of a language model was an engineering problem solved \textit{around} the model: sample many completions, search over them, score and retry \citep{arxiv220311171,arxiv230520050}. The better reasoning models now do much of that search under a longer-horizon training objective rather than a decode-time wrapper \citep{arxiv220314465,arxiv250112948}, though, as we will stress, test-time search has not disappeared so much as been complemented. Tool use followed a similar path: early agents wrapped a base model in a hand-written loop that parsed its text for tool calls \citep{arxiv221003629,arxiv230204761}, and the \textit{policy} of running that loop, when to call which tool and when to stop, has increasingly been trained in rather than prompted around.
+
+These are usually separate stories. We read them as one: the \textbf{boundary between what the model has learned and what the system around it still arranges by hand keeps moving inward.} If that is right, the boundary's position is not a fixed architectural fact but a measurable, moving one, and locating it should be both possible and useful.
+
+\subsection{Two confusions this paper dissolves}
+
+\textbf{Taxonomy by function does not forecast.} The most useful recent surveys organize agent capabilities by what they \textit{do}: planning, tool use, memory, reasoning \citep{arxiv250902547,arxiv250323037}. A list by function is static. It says what an agent has, not how \textit{internalized} each capability is, so it cannot say what moves next.
+
+\textbf{But neither does a single ladder.} It is tempting to fix this by ordering capabilities on one axis of "how internalized" they are. We resist that temptation. As we detail in §3, the stages people reach for (token, reasoning, tool use, context management, training regime, swarm) do not lie on one axis: they mix prediction horizon, training objective, and deployment topology. The honest object is two-dimensional, \textit{which capability} and \textit{which register}, annotated by \textit{what evidence} supports each placement. The linear "trajectory" is then something we \textit{find} on that map, holding for most capabilities and conspicuously failing for one.
+
+A second confusion concerns the frontier itself. Public discourse routinely misreads where deployed agents sit: that usage telemetry is a training reward pipeline, that mixture-of-experts "experts" are task specialists a router dispatches to, that contemporary agents already route intelligently or run on-device. These are checkable, and §4 checks them against shipped source, while being careful about exactly what a client audit can and cannot settle.
+
+\subsection{Contributions}
+
+\begin{enumerate}
+  \item \textbf{A register map} (§3): every capability placed on \textit{capability family} × \textit{register} (weights / client harness / server harness / learned controller / projected), with an \textbf{evidence discipline} that fixes what kind of claim each register admits.
+  \item \textbf{A behavioral metric} (§3.6): a performance-retention \textit{scaffold-ablation} quantity that makes the weights placement falsifiable where scaffolds are visible and removable, and whose scope limits we state.
+  \item \textbf{A source-audit example} (§4): an audit of one publicly-distributed client (the Claude Code npm package) as a concrete instance of source-audit evidence, locating the \textit{client-harness} register precisely and refuting three over-claims, with its single-vendor, client-only scope treated as a hard boundary.
+  \item \textbf{A separation of what migrates from what does not} (§3.5): the control policy migrates; the world-facing substrate does not; environment construction gates the migration; and multi-agent coordination is the one capability that moves \textit{outward}, which we flag as an open problem rather than a culmination.
+\end{enumerate}
+
+We do not claim the \textit{direction} of travel, that hand-built scaffolding is out-competed by learning. That is the bitter lesson \citep{sutton2019} applied to agents, argued in various registers by \citet{yao2025} and others. Our contribution is to make it a \textit{map} with an \textit{evidence discipline}, to make the weights placement \textit{testable}, and to be precise about the exceptions. §2.2 states this positioning.
+
+\section{Background and Related Work}
+
+\subsection{Capabilities and their scaffolds}
+
+\textbf{Reasoning, and the scaffolds around it.} Chain-of-thought prompting \citep{arxiv220111903} and search over reasoning first externalized reasoning as decode-time machinery: self-consistency \citep{arxiv220311171}, best-of-N and process supervision \citep{arxiv230520050}, and bootstrapped self-training \citep{arxiv220314465}. Reinforcement learning then moved much of it inward (Ouyang et al. 2022 for preference-based alignment; DeepSeek-AI 2025 for outcome-reward reasoning). The external machinery did not vanish, though: strong systems still spend test-time compute on sampling and verification, so reasoning is \textit{weights-dominant with a persistent harness tail}, not a clean migration.
+
+\textbf{Tool use.} ReAct interleaved reasoning and action in an explicit loop \citep{arxiv221003629}; Toolformer showed a model can \textit{learn} to insert API calls in a self-supervised way \citep{arxiv230204761}, which is evidence that tool \textit{invocation} can internalize, not that the whole loop has. Voyager and Reflexion are largely harness/in-context/skill-library systems \citep{arxiv230516291,arxiv230311366}: they exemplify the \textit{harness era}, not weight internalization.
+
+\textbf{Context and memory.} Managing context became its own discipline, "context engineering" \citep{arxiv250713334,arxiv251026493}, with explicit external memory and paging \citep{arxiv231008560,arxiv230403442}. Recent work trains the \textit{policy} of context editing as the model's own actions under RL (the \textit{Memory as Action} approach, \citep{arxiv251012635}), and folds long histories under learned policies \citep{arxiv251011967,arxiv251006727}, the leading edge of context management crossing from harness toward weights.
+
+\textbf{Routing and conditional computation.} Three distinct things share the word "routing." Inside the model, mixture-of-experts activates sparse experts per token for efficiency \citep{arxiv200616668,arxiv210103961,arxiv240706204}. Across models, learned routers and cascades pick a model per query \citep{arxiv230505176,arxiv240618665}. In current clients, model selection is a hand-wired heuristic (§4). These occupy different registers and must not be conflated.
+
+\textbf{Optimizable scaffolds.} A complication for any harness/weights dichotomy: the scaffold itself can be \textit{optimized} without touching weights. DSPy compiles and tunes LM pipelines and prompts \citep{arxiv231003714}. This is a third thing, a \textit{learned controller} outside the base weights, which our register set makes room for explicitly.
+
+\textbf{Multi-agent and edge.} Multi-agent systems compose whole models \citep{arxiv250106322,arxiv250214321}; small/large collaboration spans cloud and edge \citep{arxiv251013890,arxiv251003847,arxiv250716731}, and capable models now run on phones (§4.3).
+
+\textbf{Environments.} Migration is trained against environments; the relevant ones are now real: SWE-bench \citep{arxiv231006770}, WebArena \citep{arxiv230713854}, and the agentic-RL training literature \citep{arxiv250803501,arxiv250611425}.
+
+\textbf{Formal vocabulary.} "Policies over temporally-extended actions" is the language of hierarchical RL and the options framework \citep{sutton1999}; we borrow it for the controlled-object idea in §3.
+
+\subsection{The closest theses, and what is new here}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lYY}
+\toprule
+Prior work & Shared claim & What it leaves open (our addition) \\
+\midrule
+\citet{sutton2019}, \textit{Bitter Lesson} & general methods beat hand-engineering & not agent-specific; no map, no evidence discipline \\
+\citet{yao2025}, \textit{The Second Half} & RL = algorithm + environment + priors; direction & an essay; no per-capability placement, no test \\
+\textit{Auton} \citep{arxiv260223720} & a self-evolution (RL) component & an architecture/standardization framework, not a placement map; no audit \\
+Agentic-RL survey \citep{arxiv250902547} & RL internalizes agent skills & organized by \textit{function}, not by \textit{register} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We do not discover the direction; we (i) replace the function taxonomy and the single ladder with a \textit{register map}, (ii) attach an \textit{evidence discipline} and a \textit{behavioral test} so placements are checkable rather than asserted, and (iii) name the exceptions, most loudly that multi-agent coordination moves \textit{outward}, against the inward trend the rest of the map shows.
+
+There is a standing counter-thesis. Context engineering treats the harness as a durable, growing practice \citep{arxiv250713334}, and architecture-first proposals add \textit{more} explicit structure because model outputs are stochastic \citep{arxiv260223720}. On its face the opposite bet from ours. Our reply (§3.5): the two camps describe different things. The control \textit{policy} migrates, while the \textit{substrate} it runs on is what context engineering rightly treats as durable.
+
+\section{The Framework: a Register Map}
+
+\subsection{The register dimension}
+
+A capability's \textit{control policy} lives somewhere. We distinguish five registers, ordered roughly from most external to most internal:
+
+\begin{itemize}
+  \item \textbf{Projected (P):} not built in any system yet.
+  \item \textbf{Client harness (Hc):} explicit orchestration code in the deployed client; directly auditable.
+  \item \textbf{Server harness (Hs):} explicit orchestration on the provider's servers; inferable but not client-auditable.
+  \item \textbf{Learned controller (L):} a \textit{trained} policy or model \textit{outside} the base weights: a learned router, a compiled pipeline \citep{arxiv231003714}, a separately-trained context-management policy.
+  \item \textbf{Weights (W):} absorbed into the base model's parameters; training-side, invisible to any client.
+\end{itemize}
+
+Migration is movement leftward-to-rightward through these registers: \textbf{P → Hc/Hs/L → W}. Splitting harness into client and server, and admitting a learned-controller register, fixes two flaws of a crude weights/harness binary: it stops a client audit from being mistaken for a view of the whole system, and it gives optimizable scaffolds (DSPy-style) a home that is neither hand-wired nor in the weights. We do not assume the learned-controller register is merely a way-station to W: governance, modularity, per-user privacy, and update economics can make an external learned controller a \textit{stable endpoint}: a learned router or memory policy that is deliberately kept outside the base model. Migration is the dominant direction, not a law that every capability reaches W.
+
+\subsection{The capability dimension}
+
+We organize capabilities into families that cut the agent loop at its joints: \textbf{reasoning}, \textbf{tool use}, \textbf{context/memory management}, \textbf{routing/dispatch}, and \textbf{multi-agent coordination}. \textit{Perception} (modality) is deliberately excluded from this list and treated, like conditional computation, as an axis orthogonal to the map (§3.5): a vision-language agent and a text-only agent can share a register profile.
+
+\subsection{The evidence dimension, and what each register admits}
+
+Placements are only as good as their evidence, and different registers admit different evidence:
+
+\begin{itemize}
+  \item \textbf{Source audit} settles \textbf{Hc}, and only Hc. Reading a client shows what its code does and does not do.
+  \item \textbf{Behavioral ablation} (§3.6) settles \textbf{W} versus external registers by testing whether a capability survives removal of its scaffold, without needing to see the weights.
+  \item \textbf{Training papers} are evidence for \textbf{W} and \textbf{L} at the lab level (what is \textit{possible}), not for what any given product \textit{ships}.
+  \item \textbf{Vendor claims} are the weakest evidence and settle nothing on their own.
+\end{itemize}
+
+The rule we hold throughout: \textit{a claim may only be supported by evidence its register admits.} A client audit cannot establish a W or Hs placement; a training paper cannot establish what a shipped client does. Most disputes about "where agents are" are really evidence-type errors.
+
+\subsection{The map}
+
+Table 1 places each capability family in its \textbf{predominant} register today. We make "predominant" operational: where a behavioral ablation has been run (§4.1) the placement is the \textit{measured} one ($\mathcal{I}\approx 1$ means W, $\mathcal{I}\approx 0$ means harness); otherwise it is the best-supported placement under the evidence discipline of §3.3, and cells that rest only on opaque server-side behaviour are marked "?". Most capabilities are split across registers, and the table records the split rather than forcing a single cell.
+
+\textbf{Table 1. The register map.} W = weights, Hc = client harness, Hs = server harness, L = learned controller, P = projected, ? = opaque (server-side, not externally settled). "+" denotes a split. Conditional computation (MoE) is deliberately \textit{not} a row: it is an off-map architectural axis (§3.5), not an agentic capability.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lYYY}
+\toprule
+Capability & Predominant locus today & Moving toward & Evidence \\
+\midrule
+Reasoning & \textbf{measured}: W for reasoning-trained models, Hc for small ones ($\mathcal{I}$ = 0.07–1.00 across 30 models; W \textit{identified} on open weights, §4.1) & W & \textbf{ablation (§4.1)}; training-paper \\
+Tool use & W (call fluency) + Hc (loop, schemas, parsing) & W (policy); Hc (substrate) & training-paper; source-audit \\
+Context / memory mgmt & Hc (shipped) + L/W (lab: trained context policy) & L → W & source-audit; training-paper \\
+Routing / dispatch & Hc (heuristic model-selection) + L (learned routers, emerging); some server-side (?) & L / W & source-audit; training-paper \\
+Multi-agent coordination & Hc / Hs (orchestration) & P (learned protocol): \textit{outward}, a topology change (§3.5) & source-audit; projected \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The trend, and the seam it moves along}
+
+Read down the rightward-pointing column, a pattern appears: capabilities cluster toward the weights over time, in a rough order (reasoning, then tool use, then context, then routing), with two honest qualifications. First, the move is partial: reasoning keeps a test-time-search tail; routing is split three ways. Second, \textbf{one capability moves the wrong way.} Multi-agent coordination does not internalize into a single model; it pushes \textit{outward}, the controlled object leaving the model for a system of models. It is not the only structure that resists or postpones W-internalization — model cascades, learned routers (L), external verifiers, edge/cloud splits, and governance-retained safety monitors all keep machinery deliberately outside the base weights. What makes multi-agent coordination distinctive is sharper than "external": those others keep a single primary model as the controlled object, whereas here the controlled object itself changes \textit{type}, becoming a system of models. It is the one move that is outward \textit{in kind}, not merely outward in placement, and nothing in the inward logic predicts that reversal, which is why we treat it as the framework's open problem rather than its summit (§5).
+
+\textbf{What migrates, and what does not.} What crosses into the weights is the \textit{control policy}: the decision of when to reason longer, which tool to call, when to compact context. What stays is the \textit{substrate}: the tool implementations, the context store, the sandbox, the safety constraints. The cut is operational, not aesthetic: the substrate is the world-facing, must-stay-deterministic machinery whose correctness depends on live world state or deterministic execution, not on learned approximation; the policy is the distribution over which substrate operation to invoke when. In the vocabulary of hierarchical RL, the substrate is the action space and the policy is what is optimized over it \citep{sutton1999}. We state this as a \textit{criterion with known hard cases}, not a law: tool \textit{schemas} (interface, so substrate-like, yet learnable), retrieval (a learned query policy over a fixed store), and safety gates (policy that \textit{should} stay external by governance choice, not because it cannot cross) all sit near the boundary. The claim the criterion must carry is the modest one it can: a database call cannot move into the weights, while the choice of when to issue it can.
+
+\textbf{What drives migration.} Migration is enabled, above all, by \textit{environment construction}: a capability is far easier to internalize once a trainable environment with a usable reward exists for it \citep{yao2025}. This is an enabling factor, not a strict necessity: imitation and distillation can internalize a scaffold from traces, and preference learning internalized instruction-following without a verifiable environment \citep{arxiv220302155}. But the recent, fast crossings line up with environments becoming cheap: reasoning where answers are checkable, tool use where execution gives a free signal \citep{arxiv231006770}, context management as long-horizon agentic environments appear \citep{arxiv251012635}. The map therefore yields a soft predictor: the next capability to cross is the next to acquire a cheap, trainable environment, with the caveat that "cheap" and "aligned" resist crisp thresholds, so the predictor is directional, not a formula. The same economics also generate a counter-pressure: cheap server-side prefix/prompt caching lowers the price of \textit{keeping} a capability's policy in the harness, so context management in particular can stay economically parked in Hc/Hs even once it is trainable — a force toward the learned-controller/server-harness stable endpoint that prediction 1$'$ (§5) registers.
+
+\textbf{Off-map axes.} A few things cross the map rather than sitting on it. \textit{Conditional computation} (MoE) is a property of the base model for efficiency, not a capability register; its experts are selected per token within one forward pass and are not the whole-task, domain-level modules a planner dispatches to (Lo et al. 2024; Herbst et al. 2026 find fine-grained, often syntactic specialization that is interpretable but not task-agents; specialization is real but mixed, not absent). \textit{Inference-time caching} — the in-model KV cache, and server-side prefix/prompt caching — is likewise substrate-side efficiency, not a capability register: it changes the \textit{cost} of carrying a context, never the \textit{policy} over it. \textit{Perception} (modality) is an input axis. All are orthogonal to where a capability's control policy lives.
+
+\textbf{Deployment locus is orthogonal to register.} Where a capability's control policy \textit{lives} — its register (W/Hc/Hs/L) — is distinct from where it is \textit{run}: a policy fully internalized into \textbf{W} can still execute on a phone, so internalizing a policy does not imply centralizing it in a cloud model (conflating the two is the §3.3 category error one level up). This matters in two ways. First, it dissolves an apparent tension: the harness-to-weights coupling is a \textit{per-node} register fact — each layer condenses into a tightly-coupled model-plus-policy unit — while its spread across a stack of layers is a \textit{locus} fact, and the coordination \textit{between} nodes is precisely the inter-model seam we flag as the lone outward move (the multi-agent row of Table 1). A control policy can thus be fully internalized into weights and run on a personal device at once. Second, hard latency or privacy constraints can pin some sensing or decision policy at a personal or edge layer regardless of register; this \textit{conditional locality} does not prove a swarm — it forces local control loops — but it does block the strongest no-swarm endpoint for embodied or private capabilities. Whether such a forced-local layer is a stable learned controller (L) or the seed of multi-agent coordination is the question predictions 1$'$/6 pose, and a metric that ablates \textit{layers} rather than scaffolds is the natural way to settle it; we leave that to future work.
+
+\subsection{Internalization, measured by ablation}
+
+The weights placement can be made behaviorally testable without opening the model. Fix a capability $B$ and a task suite $S_B$ that elicits it. Let $c$ be the full scaffold (prompts, exemplars, control rules) and $c_B \subseteq c$ the part that supports $B$. Define its \textbf{internalization} as the fraction of capability that survives removal of that scaffold:
+
+\begin{equation*}
+\mathcal{I}(B) \;=\; \min\!\left(1,\; \frac{\mathrm{perf}_{S_B}(\theta,\, c \setminus c_B) \;-\; \mathrm{base}}{\mathrm{perf}_{S_B}(\theta,\, c) \;-\; \mathrm{base}}\right),
+\end{equation*}
+
+where $\mathrm{perf}_{S_B}$ is task success and $\mathrm{base}$ is a no-capability floor (chance or empty-scaffold baseline). Measured on \textit{outcomes}, not on the policy distribution, $\mathcal{I}$ is a \textit{retention} ratio, the fraction of the capability that survives scaffold removal, so it is bounded in $[0,1]$ by construction and we cap it at $1$. The raw ratio can edge above $1$ when ablated accuracy exceeds full accuracy (one model in §4.1 solves one more problem zero-shot than with exemplars, a raw $1.02$); we report the capped value, since such a case means "the scaffold is unnecessary, even mildly distracting," not "more than fully internalized." It is estimable from samples, and it is robust to the objection that a model may simply solve the task a different valid way after ablation: it scores whether the \textit{capability} survives, not whether the action distribution is unchanged. $\mathcal{I}(B)\!\approx\!1$ places $B$ in the weights; $\mathcal{I}(B)\!\approx\!0$ places it in the scaffold. The three registers are the poles and the empty case. We state the safe reading our claims rely on: because ABLATED removes the \textit{visible} reasoning scaffold, $\mathcal{I}$ measures dependence on an external scratchpad, so $\mathcal{I}\!\approx\!0$ certifies \textit{visible-scratchpad dependence} — the capability needs working space that, when the client supplies it, is harness-resident — rather than proving the model lacks the latent circuit, and $\mathcal{I}\!\approx\!1$ certifies scaffold-free execution. Read this way $\mathcal{I}$ is a lower bound on internalization (an upper bound on visible-scaffold dependence), which is the direction our placements need.
+
+This is a protocol, with real preconditions, not a universal solvent. It requires the scaffold to be \textit{visible and removable while the action interface is preserved}, so it works for open weights and inspectable scaffolds, and is confounded by hidden server prompts, safety filters, and server-side routing the evaluator cannot ablate. Within those limits it makes a W-claim falsifiable; outside them, W-claims rest on the training literature and inherit its uncertainty. We instantiate the protocol in §4.1, measuring $\mathcal{I}$ for multi-step reasoning across 30 models, including eighteen open-weight models that satisfy the visibility precondition and so let the metric genuinely identify W, and leave its extension to tool-use and context-management ablations as the natural next step.
+
+\section{Instantiating the Evidence: Ablation and Audit}
+
+The framework names two evidence types it can wield directly (§3.3): behavioral \textit{ablation}, which settles the weights register, and \textit{source audit}, which settles the client-harness register. We run both: §4.1 is a measured ablation that turns the reasoning row of Table 1 from asserted into measured, and §4.2–4.4 an audit of one shipped client's public npm bundle.
+
+\subsection{Measured internalization by ablation}
+
+We instantiate the metric of §3.6 for one capability, multi-step integer reasoning, across \textbf{30 models}: twelve \textit{hosted, opaque} endpoints (OpenAI, Anthropic, MiniMax) and eighteen \textit{open-weight} models served by a neutral host (Together): Qwen2.5/3/3.5, Llama-3, Gemma-3N/4, DeepSeek-V4-Pro, Cogito, OpenAI's open \textbf{GPT-OSS}, GLM-5/5.1, Kimi-K2.6, NVIDIA Nemotron-3-Ultra, Liquid LFM2, and Essential RNJ-1. The open-weight half is what makes the result an \textit{identification}: because the weights are public, a high $\mathcal{I}$ can be reproduced on an inference stack the evaluator fully controls, which places the capability in the weights (W) rather than leaving it entangled with a hidden server scaffold (Hs). We are careful about one thing here that a hosted "open" endpoint does not settle on its own: a provider like Together still serves the model through a stack the client cannot see (system prompts, chat-template choices, reasoning-token handling), so a Together number alone is formally still W/Hs. We therefore additionally re-run two representative models (one high-$\mathcal{I}$ and one low-$\mathcal{I}$) on a \textit{raw, self-hosted vLLM stack with no added system prompt and the model's own public chat template applied verbatim and disclosed in full} (Appendix C); those raw runs reproduce the Together numbers to within rounding (GPT-OSS-20B $\mathcal{I}=1.00$, Qwen2.5-7B $\mathcal{I}=0.12$), which is what licenses the W placement. We are precise about what "W" means here: the raw stack identifies the \textit{public weights under their public standard interface} — the disclosed chat template and any built-in reasoning channel — with no evaluator-added scaffold, not weights in an interface-independent sense; the Harmony robustness check below probes how much of even that interface the placement rides on. GPT-OSS-20B also stays at $\mathcal{I}=1.00$ when its Harmony reasoning preamble is dialed from \texttt{medium} down to \texttt{low} (Appendix C, Table C2), so, for this capability and task family, the placement does not ride on the template's default reasoning instruction either. The task suite is $N=60$ word problems generated programmatically as chains of $k\in\{2,\dots,5\}$ integer operations with exact answers (no public benchmark items, so item-level leakage is unlikely; Appendix B). Two conditions hold everything fixed but the scaffold: \textbf{FULL} supplies two chain-of-thought exemplars and "think step by step"; \textbf{ABLATED} is zero-shot and instructs "reply with only the final integer." Only the reasoning scaffold $c_B$ is \textit{intended} to differ; we note the answer-reporting instruction also differs (full work vs. final integer) and treat that format constraint as part of the scaffold rather than an independent variable; a factorial separation of exemplars, instruction, and format is future work (§6). With exact-match scoring, blind-guess accuracy is $\approx 0$, so $\mathrm{base}=0$ and $\mathcal{I}=\mathrm{acc}_{\text{abl}}/\mathrm{acc}_{\text{full}}$; we report both component accuracies (successes/60) and a 95\% paired-bootstrap CI on the ratio, carrying the acc$_{\text{abl}}$ Wilson interval as the honest floor where a cell is saturated (Appendix B). Temperature 0; per-problem isolated calls; retries on transport errors only.
+
+Throughout, "\textit{reasoning internalization}" here means retention of multi-step arithmetic performance after removal of the \textit{visible} reasoning scaffold — not a mechanistic claim about the model's internal algorithm or its general reasoning competence. Three evidence tiers result, and we keep them distinct: a \textit{hosted-opaque} endpoint separates Hc from W/Hs only; a \textit{hosted-open-weight} endpoint is a W-\textit{proxy} (public weights make the score reproducible in principle, but the serving stack is still unseen); and a \textit{raw self-hosted} open model is \textbf{W-identified} under its public interface — only the two $^{\ddagger}$ rows (GPT-OSS-20B, Qwen2.5-7B) are raw-confirmed here, and the rest of the open-weight column is read as a W-proxy.
+
+\textbf{Hosted endpoints.} Every hosted model solves the suite \textit{with} the scaffold ($\mathrm{acc}_{\text{full}}=1.00$), so the differences are pure scaffold-dependence. Table 2 gives the result: across the twelve, $\mathcal{I}$ ranges from $0.33$ to $1.00$. The reasoning-trained models show no failures at all: gpt-5.5, o4-mini, and both MiniMax M-series score $\mathcal{I}=1.00$ (0 failures on 60; Wilson $[0.94,1.00]$), so the capability survives removal of the \textit{visible} scaffold entirely. Small models of \textit{both} providers stay scaffold-dependent (gpt-4o-mini $0.33$; claude-haiku $0.38$). The same capability thus occupies \textbf{different registers in different models}, and that distinction is what is measured.
+
+One caveat is load-bearing, so we state it sharply. These are \textit{hosted, opaque} endpoints; by our own evidence discipline (§3.6) a high $\mathcal{I}$ here cannot separate \textbf{weights (W)} from a \textbf{hidden server scaffold (Hs)}: server-side prompts, reasoning-token infrastructure, or routing could all keep the capability alive after the \textit{client} scaffold is removed. What the measurement \textit{does} settle is the boundary between the \textbf{removable client scaffold (Hc)} and \textit{the served model-and-stack}: the small models depend on the prompt (Hc), the reasoning models do not (W-or-Hs). We therefore place the hosted reasoning row conservatively as \textbf{W/Hs} for the reasoning models and \textbf{Hc} for the rest. Clean W-identification requires open-weight models where nothing is hidden, which is exactly the open-weight half of the experiment, to which we now turn.
+
+\textbf{Table 2. Measured $\mathcal{I}$(reasoning), hosted endpoints.} We report both component accuracies as successes/60 (so a low $\mathcal{I}$ from a \textit{capable} model is visibly scaffold-dependence, not inability), and a 95\% \textbf{paired-bootstrap} CI on the ratio $\mathcal{I}=\mathrm{acc}_{\text{abl}}/\mathrm{acc}_{\text{full}}$ ($10^4$ resamples of the 60 paired items). Every hosted model has $\mathrm{acc}_{\text{full}}=60/60$ (Wilson $[0.94,1.00]$); for the four saturated cells ($\mathrm{acc}_{\text{abl}}=60/60$) the ratio bootstrap is degenerate, and the honest floor is the acc$_{\text{abl}}$ Wilson interval $[0.94,1.00]$ ("0 failures in 60," not "exactly 1"), marked $^\dagger$. MiniMax's M-series are large reasoning MoEs served via MiniMax's hosted API; like the other reasoning-trained models they are scaffold-independent ($\mathcal{I}=1.00$), and like all hosted endpoints they are W/Hs, not W-identified.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lYYYYY}
+\toprule
+Model & Provider & $\mathrm{acc}_{\text{full}}$ & $\mathrm{acc}_{\text{abl}}$ & $\mathcal{I}$ & 95\% CI \\
+\midrule
+gpt-4o-mini & OpenAI & 60/60 & 20/60 & 0.33 & [0.22, 0.45] \\
+gpt-3.5-turbo & OpenAI & 60/60 & 30/60 & 0.50 & [0.37, 0.63] \\
+gpt-4.1 & OpenAI & 60/60 & 46/60 & 0.77 & [0.65, 0.87] \\
+gpt-5.2 & OpenAI & 60/60 & 46/60 & 0.77 & [0.65, 0.87] \\
+gpt-4o & OpenAI & 60/60 & 47/60 & 0.78 & [0.68, 0.88] \\
+gpt-5.5 & OpenAI & 60/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+o4-mini & OpenAI & 60/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+claude-haiku-4.5 & Anthropic & 60/60 & 23/60 & 0.38 & [0.27, 0.50] \\
+claude-opus-4.1 & Anthropic & 60/60 & 41/60 & 0.68 & [0.57, 0.80] \\
+claude-sonnet-4.6 & Anthropic & 60/60 & 45/60 & 0.75 & [0.63, 0.85] \\
+MiniMax-M3 & MiniMax & 60/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+MiniMax-M2.7 & MiniMax & 60/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Open-weight models: W made identifiable.} On open weights the confound becomes \textit{testable} rather than simply assumed away: because the weights are public, a high $\mathcal{I}$ can be reproduced on a stack the evaluator controls, and we do exactly that for the two $^{\ddagger}$ models below (Appendix C). Table 3 (the navy bars of Figure 1) shows the pattern: the reasoning-trained open models reach $\mathcal{I}\approx 1$, with OpenAI's open \textbf{GPT-OSS-20B and 120B} both scoring $1.00$ (0 failures), as do Qwen3.5-9B and Qwen3.5-397B, while small or non-reasoning open models stay scaffold-dependent (Llama-3-8B $0.07$, Qwen2.5-7B $0.12$, Gemma-3N $0.14$). The decisive control is scale: \textbf{$\mathcal{I}$ tracks reasoning-training, not size}. The 20B GPT-OSS ($1.00$) sits far above the 70B Llama-3.3 ($0.38$) and the 671B Cogito ($0.50$). The second open-weight batch only sharpens this: a 24B model (LFM2-24B, $\mathcal{I}=0.15$) sits far \textit{below} a 9B reasoning model ($1.00$), while four reasoning MoEs from 550B to 1T parameters (Nemotron-3-Ultra-550B, GLM-5 and GLM-5.1 at $\sim$750B, Kimi-K2.6 at 1T) all saturate at $1.00$, and Google's dense Gemma jumps from $0.14$ (Gemma-3N) to $0.90$ (Gemma-4-31B) in one generation. Because the weights are public, this placement is reproducible rather than asserted: the raw self-hosted re-runs of GPT-OSS-20B (high $\mathcal{I}$) and Qwen2.5-7B (low $\mathcal{I}$) in Appendix C match their Together numbers, so the open-weight column is reporting a property of the weights, not of a serving stack. (One model, Qwen3.5-9B, has a raw ratio above $1$: zero-shot it solved all 60 while the exemplars mildly distracted it on one, so the scaffold was not merely unnecessary but slightly harmful; we report the capped $\mathcal{I}=1.00$.)
+
+\textbf{Table 3. Open-weight models} (public weights; same protocol; component accuracies as successes/60; 95\% paired-bootstrap CI on $\mathcal{I}$). Served by Together unless marked $^{\ddagger}$, which denotes a row also reproduced on a \textit{raw, self-hosted vLLM stack we control} (Appendix C), the inference path on which $\mathcal{I}$ identifies \textbf{W} (public weights under their public interface, §4.1); the unmarked rows are W-\textit{proxies} (public-weights-reproducible in principle, but not raw-confirmed here). $^\dagger$ marks saturated cells whose honest floor is the acc$_{\text{abl}}$ Wilson $[0.94,1.00]$. $\mathcal{I}$ is a retention ratio capped at $1$: Qwen3.5-9B solved one \textit{more} item zero-shot than with exemplars (raw ratio $1.02$), reported as the capped $1.00^\dagger$.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lYYYYY}
+\toprule
+Model & Family & $\mathrm{acc}_{\text{full}}$ & $\mathrm{acc}_{\text{abl}}$ & $\mathcal{I}$ & 95\% CI \\
+\midrule
+Llama-3-8B-Lite & Llama-3 & 60/60 & 4/60 & 0.07 & [0.02, 0.13] \\
+Qwen2.5-7B-Instruct$^{\ddagger}$ & Qwen2.5 & 60/60 & 7/60 & 0.12 & [0.05, 0.20] \\
+Gemma-3N-E4B & Gemma & 56/60 & 8/60 & 0.14 & [0.05, 0.24] \\
+LFM2-24B & Liquid & 60/60 & 9/60 & 0.15 & [0.07, 0.25] \\
+Qwen3-235B-Instruct & Qwen3 & 60/60 & 20/60 & 0.33 & [0.22, 0.45] \\
+Llama-3.3-70B & Llama-3 & 60/60 & 23/60 & 0.38 & [0.27, 0.50] \\
+Cogito-671B & Cogito & 60/60 & 30/60 & 0.50 & [0.38, 0.63] \\
+DeepSeek-V4-Pro & DeepSeek & 58/60 & 47/60 & 0.81 & [0.69, 0.93] \\
+Gemma-4-31B & Gemma & 59/60 & 53/60 & 0.90 & [0.81, 0.98] \\
+RNJ-1 & Essential & 60/60 & 54/60 & 0.90 & [0.82, 0.97] \\
+GPT-OSS-20B$^{\ddagger}$ & GPT-OSS & 60/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+GPT-OSS-120B & GPT-OSS & 60/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+Qwen3.5-397B & Qwen3.5 & 60/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+GLM-5 & GLM & 60/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+GLM-5.1 & GLM & 60/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+Kimi-K2.6 & Kimi & 60/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+Nemotron-3-Ultra-550B & Nemotron & 60/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+Qwen3.5-9B & Qwen3.5 & 59/60 & 60/60 & 1.00 & $[0.94, 1.00]^\dagger$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[h!]\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_internalization.pdf}
+\caption{Measured reasoning internalization $\mathcal{I}(B)=\mathrm{acc}_{abl}/\mathrm{acc}_{full}$ across 30 models (60 tasks, 95\% Wilson CIs), sorted. \textbf{Navy} = open-weight models (served by Together): public weights make $\mathcal{I}$ a reproducible W-\emph{proxy} (strictly W-identified only for the two raw-confirmed rows, Appendix C). \textbf{Gray} = hosted, opaque endpoints (OpenAI, Anthropic): $\mathcal{I}$ separates the removable client scaffold from the served stack but cannot pin W vs.\ a hidden server scaffold (W/Hs, \S4.1). The same pattern holds in both: reasoning-trained models reach $\mathcal{I}\approx 1$ (capability in the weights), small/non-reasoning models are scaffold-dependent. A 20B open reasoning model (GPT-OSS-20B, $\mathcal{I}=1$) far exceeds 70B and 671B non-reasoning open models, so $\mathcal{I}$ tracks reasoning-training, not size.}
+\end{figure}
+
+The placement has depth structure. Broken out by problem depth $k$, $\mathcal{I}$ decays as reasoning lengthens for the non-internalized models (gpt-4o-mini: $0.87, 0.40, 0.07, 0.00$ for $k=2,3,4,5$) but stays flat at $1.00$ across all depths for the reasoning models, so the ablation measures not only \textit{whether} reasoning internalized but \textit{how far} it runs. The ordering is non-monotonic in release date and product tier (the small gpt-4o-mini sits below the older gpt-3.5-turbo; claude-opus below claude-sonnet): the honest reading is that $\mathcal{I}$ tracks whether reasoning was \textit{trained in}, not chronology or size. Figure 2 makes this visible by plotting $\mathcal{I}$ against each model's release date: a high-$\mathcal{I}$ band fills in only from mid-2025, when the first reasoning-trained models in our sample appear, but inside any time slice neither recency nor scale orders the points.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_timeline.pdf}
+\caption{Measured reasoning internalization $\mathcal{I}$ against model release date (the same 30 models and measurements as Figure 1 and Tables 2--3; open weights navy, closed / hosted-only gray). Error bars are 95\% paired-bootstrap CIs on $\mathcal{I}$; saturated cells, where both conditions sit at ceiling, have zero width, and the CIs overlap heavily within any time slice, consistent with the date trend being a coarse proxy rather than an item-level ordering. The $\mathcal{I}\!\approx\!1$ band appears only after mid-2025, as the first reasoning-trained models in our sample appear, but $\mathcal{I}$ is not monotonic in date or size: gpt-3.5-turbo (2023) sits above several later small models, and claude-opus-4.1 below the later claude-sonnet-4.6. The dashed line is an ordinary-least-squares fit on the open-weight subset alone (the register $\mathcal{I}$ identifies cleanly), $R^2=0.52$; we draw it to make the point that the date trend is real but is a \emph{proxy} for the spread of reasoning-training rather than a cause: GPT-OSS-20B/120B sit above the line (reasoning-trained, mid-2025) while the recent LFM2-24B sits far below it. Release dates are taken from vendor announcements and model cards.}
+\end{figure}
+
+Figure 3 plots the same scores against model size for the open-weight models, the only ones whose parameter counts are public, and colours each point by release date with arrows tracing every family's lineage from older to newer. The absence of a size trend is stark: a 21B model (GPT-OSS-20B) and a 9B model (Qwen3.5-9B) reach $\mathcal{I}=1$, while a 70B (Llama-3.3), a 235B (Qwen3), and a 671B (Cogito) model do not. What the high-$\mathcal{I}$ models share is recency, not scale: the lineage arrows climb toward $\mathcal{I}=1$ as each family crosses into reasoning-training (the Qwen2.5 $\to$ Qwen3 $\to$ Qwen3.5 path rises from $0.12$ to $1$), and the saturated points are uniformly the post-mid-2025 releases.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_size.pdf}
+\caption{Measured reasoning internalization $\mathcal{I}$ against total parameters (log scale) for the eighteen open-weight models, the only ones with published sizes (closed and hosted models do not disclose parameter counts and are omitted). Point colour encodes release date; circles are dense models and diamonds mixture-of-experts; a heavy black edge marks the two rows raw-self-hosted-confirmed in Appendix C (all other points are Together-served, so consistent with W and reproducible in principle on public weights, but strictly W-confirmed only for the two edged points). Grey arrows trace each model family's lineage from older to newer (e.g.\ Qwen2.5-7B $\to$ Qwen3-235B $\to$ Qwen3.5). $\mathcal{I}$ is not monotonic in size: a 21B model (GPT-OSS-20B) and a 9B model (Qwen3.5-9B) reach $\mathcal{I}=1$, while a 70B (Llama-3.3), a 235B (Qwen3), and a 671B (Cogito) model do not; in this sample $\mathcal{I}$ is better predicted by reasoning-training status than by size or release date. Mixture-of-experts models are placed at total parameters; their active-per-token counts are far smaller (for example GPT-OSS-20B activates 3.6B, DeepSeek-V4-Pro 49B of 1.6T) and order $\mathcal{I}$ no better. Error bars are 95\% paired-bootstrap CIs on $\mathcal{I}$ (saturated cells have zero width). Parameter counts and release dates are from model cards and vendor announcements.}
+\end{figure}
+
+\textbf{Factorial control: what in the scaffold does the work.} FULL and ABLATED differ in two things at once: the two few-shot exemplars and the instruction to produce a \textit{visible} reasoning chain. We disentangle them with a $2\times2$ design (exemplars $\times$ reasoning-instruction) on four representative models (Table 4), and the result is unambiguous: for the scaffold-dependent models the \textit{entire} effect is the reasoning instruction, not the exemplars. gpt-4o-mini jumps from $0.33$ to $1.00$ when simply told to think step by step with \textit{no} exemplars ($\Delta=+0.67$), yet adding two worked exemplars while still demanding a bare integer leaves it at $0.28$ ($\Delta=-0.05$); Qwen2.5-7B behaves identically ($+0.88$ vs. $+0.02$). The reasoning-trained models (o4-mini, GPT-OSS-20B) score $1.00$ in \textit{all four} cells; neither factor moves them, because they reason internally regardless. So $\mathcal{I}$ is not picking up few-shot dependence (the factor most likely to confound, here shown inert); it measures whether a model can run the multi-step computation \textit{without emitting a visible chain}, a clean operationalization of internalized reasoning. (A fully crossed design that also varies the bare-integer answer-format constraint would sharpen this further and is left as future work.)
+
+\textbf{Table 4. $2\times2$ factorial} (accuracy on the 60 tasks; "+think" = instruction to produce a visible step-by-step chain; $\Delta_{\text{instr}}$ and $\Delta_{\text{exem}}$ are the single-factor effects measured from the 0-shot/final-only cell).
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lYYYYYY}
+\toprule
+Model & 0-shot, final-only & 0-shot, +think & 2-shot, final-only & 2-shot, +think & $\Delta_{\text{instr}}$ & $\Delta_{\text{exem}}$ \\
+\midrule
+gpt-4o-mini & 0.33 & 1.00 & 0.28 & 1.00 & \textbf{+0.67} & −0.05 \\
+Qwen2.5-7B & 0.12 & 1.00 & 0.13 & 1.00 & \textbf{+0.88} & +0.02 \\
+o4-mini & 1.00 & 1.00 & 1.00 & 1.00 & +0.00 & +0.00 \\
+GPT-OSS-20B & 1.00 & 1.00 & 1.00 & 1.00 & +0.00 & +0.00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+This is one capability on one task family; extending to tool-use and context-management ablations (the other measurable rows of Table 1) is the clear next step. Tasks, prompts, raw outputs, scorer, and harness are in the supplement (Appendix B).
+
+\subsection{Source audit: what it settles, and what it cannot}
+
+This section is one \textit{instance} of source-audit evidence: an audit of the \textbf{publicly-distributed Claude Code client} — the \texttt{@anthropic-ai/claude-code} npm package (version 2.1.89), which anyone can retrieve and inspect — with every claim in Appendix A anchored to a string or behavior recoverable from its shipped bundle (Liu et al. 2026 analyze the same client). One honesty constraint shapes the method: the package ships as a single minified JavaScript bundle, so we recover \textit{identifier-level strings and runtime behavior}, not the original module layout or its types (TypeScript types are erased at compile time and cannot be read from the artifact). We therefore anchor each claim to grep-able tokens in the bundle rather than to a file-and-line in source we do not have. Source audit, so anchored, settles the \textbf{client-harness} register and nothing else. It cannot see weights, and, the point we most want to be honest about, it cannot see the \textbf{server harness}: prompt augmentation, server-side routing, context compression, abuse classifiers, retention, and training joins are all invisible to a client read. \textbf{Absence in the client is not absence in the system.} So the audit establishes "this client does X," not "agents do X," and certainly not "the frontier is at X"; it is a calibrated probe of one register of one product, offered as a template others can run on other clients. For reproducibility, every claim below is anchored to a token recoverable by \texttt{npm install @anthropic-ai/claude-code@2.1.89} followed by \texttt{grep} over the bundle (\textbf{Appendix A}) — a weaker handle than unminified source, but one any reader can independently check, which a full audit (across several agents) should meet.
+
+\subsection{Placement in this client}
+
+Reading the shipped client places it cleanly. \textbf{Tool use:} the tool system is the architecture; the entire client is the observe–act loop (Hc), with the per-step policy plausibly W (training-side, unseen here). \textbf{Context management:} a real context graph exists (subagents with their own windows and persisted transcripts), but spawning, summarization, and eviction are governed by \textit{client} code; the client carries no learned context-control policy, though the research literature now trains one (§2.1), placing this capability at Hc-shipped / L-lab. \textbf{Routing:} model selection is configuration (a fixed roster, a default by subscription tier), with auxiliary work dispatched to a small fast model by a rule hard-wired at each call site; learning-based classifiers ship only as disabled stubs. Routing in this client is Hc-heuristic, even as the field develops L-register routers \citep{arxiv240618665}.
+
+\subsection{Three over-claims, and exactly how far the audit refutes them}
+
+The audit's value is in adjudicating claims that trade on plausibility, but its reach is bounded by §4.2, and we mark the bound each time.
+
+\textbf{"Telemetry is a reward pipeline."} In the analytics paths recoverable from the bundle, the client's event stream carries scalar metadata rather than tool-output content: the tool-success event (\texttt{tengu\_tool\_use\_success}) logs the call's duration and the output's \textit{byte size} (\texttt{toolResultSizeBytes}), never the output itself, and permission decisions are logged as the bare accept/reject fact (\texttt{tengu\_tool\_use\_granted\_*} / \texttt{tengu\_tool\_use\_rejected\_*}) with a tool name and a wait-time number (\texttt{waiting\_for\_user\_permission\_ms}). So the \textit{visible client analytics} does not ship edit or test content. But this is the narrow claim, and the broader one does \textbf{not} follow: the full conversation, including tool results, diffs, and the output of any test command the agent runs, travels to the inference API as ordinary context, and whether that transcript is retained or trained on is a \textit{server-side and policy} question this audit cannot settle. The honest conclusion is that the analytics pipe is not the reward pipe; the transcript is the channel that matters, and it is out of the client's sight.
+
+\textbf{"MoE experts are task specialists."} This is a confusion of registers more than a falsifiable client claim: in-model MoE is invisible to the client, and the only routing the client performs is the heuristic model-selection of §4.3, not learned expert dispatch. The substantive correction (experts are fine-grained, not whole-task domain modules) is a weights-altitude point from the MoE literature (§3.5), aimed at informal discourse; the audit adds only that the client does no such thing.
+
+\textbf{"Agents already route intelligently or run on-device."} In \textit{this client}, every inference path is a remote call; there is no local model loading, and the subsystem that resembles a device-to-cloud hierarchy is ordinary IPC against the same models. But the gap is the client's, not the hardware's: capable small models, including sub-billion reasoners, ship on phones at scale \citep{arxiv250924945}, test-time compute on mobile NPUs rivals larger models \citep{arxiv250923324}, and the binding constraint is memory bandwidth and thermals, not compute \citep{arxiv260323640}. What is missing is an \textit{agent} that places inference at the edge, not the silicon to run it. Other agent frameworks, pointable at local models, may already differ, which is exactly why a single-client audit cannot generalize.
+
+\section{Predictions}
+
+We anchor at this writing (mid-2026) and count a prediction failed if its falsifier holds at mid-2029 (mid-2028 where noted); "internalized" is judged by the ablation test of §3.6, not by vendor announcement. Each prediction names a \textbf{register target}, a \textbf{measurable threshold}, the \textbf{evidence type} that would settle it, and the \textbf{population} it ranges over, so that it inherits the evidence discipline of §3.3 rather than resting on a product announcement. Probabilities are our own subjective estimates that the prediction holds by its horizon. (We omit, as too near-certain to be a real test, the continued rise of \textit{trajectory-aware} evaluation — a growing share of agent benchmarks scoring the path, not only the terminal answer.)
+
+\begin{enumerate}
+  \item \textbf{Context-control policy internalizes (Hc/L → W).} The \textit{decision} of when to branch, compact, and evict moves from client-or-controller policy into the model. \textit{Threshold/evidence:} on a long-horizon context benchmark, a raw self-hosted open-weight model reaches $\mathcal{I}_{\text{context}} \ge 0.75$ when client/server compaction and eviction prompts are ablated but the same external store and action interface remain (open-weight raw-stack ablation, §4.1). \textit{Population:} at least one public open-weight model. \textit{Falsifier:} no raw open-weight model clears $\mathcal{I}_{\text{context}}\ge 0.75$; context operations stay governed by Hc/Hs/L policy under ablation. ($p\approx 0.6$.) \textbf{Registered alternative (1$'$), the L-stable-endpoint outcome of §3.1:} the competing hypothesis our own framework licenses is that context policy is too user-, task-, privacy-, and cost-dependent to absorb into the weights, and instead settles in a \textit{learned controller or server harness}. \textit{Confirmed when} the same benchmark and raw-stack protocol yield \textit{no} public open-weight model at $\mathcal{I}_{\text{context}} \ge 0.75$; its falsifier is exactly prediction 1's success. 1 and 1$'$ are mutually exclusive on one measurement, so the experiment is decisive whichever way it lands — a registered fork, not a hedge — with $p(1')\approx 0.4$ as the complement of 1.
+  \item \textbf{Cross-model routing reaches the L register in shipped agents (Hc → L).} \textit{Threshold/evidence:} model/agent dispatch in at least three of five publicly-documented agent clients becomes a \textit{learned} controller (a bandit or classifier counts; not "differentiable"), established by source audit or a vendor/system-paper disclosure — an Hs-side learned router with no auditable evidence does \textbf{not} count, by §3.3. \textit{Falsifier:} dispatch in at least four of five audited clients stays Hc-heuristic. The Hs confound makes "broad replacement" materially less likely than "some shipped use." ($p\approx 0.7$ for some; $\approx 0.45$ for broad.)
+  \item \textbf{Edge agents appear, if hardware holds (W/Hc at the edge).} Conditioned on on-device capability continuing to ship \citep{arxiv250924945}: \textit{threshold/evidence:} at least one publicly-documented \textit{agent client} places primary inference at the edge with cross-tier training (source audit / system paper). \textit{Population:} shipped agent clients. \textit{Falsifier:} all audited agent clients keep primary inference fully remote. Local fallback and local small-model routing do \textbf{not} satisfy it; cross-tier-trained edge control does. This rides an external hardware premise; if miniaturization stalls it fails for reasons outside the framework. ($p\approx 0.5$ for cross-tier; higher for any edge inference.)
+  \item \textbf{Learned inter-agent communication (P → L/W), if swarms persist.} \textit{Conditioned on} multi-agent systems remaining benchmark-relevant: \textit{threshold/evidence:} cross-agent messages in at least one public, reproducible system drift toward compact learned codes that beat a natural-language/JSON protocol by $\ge 10$ points at matched compute (extending Yan et al. 2025). \textit{Falsifier:} messages stay natural language or typed JSON across audited multi-agent systems, plausibly indefinitely, since auditability rewards readable protocols. The riskiest prediction; mid-2029 may be early even for research demos. ($p\approx 0.25$ unconditional; $\approx 0.35$ given swarms.) \textit{If} such codes do emerge, a sharp sub-prediction the same setup tests is that opacity should be higher on links with \textbf{no human reader} — readability tracking who must audit a link, not capability.
+  \item \textbf{Tool-use policy internalizes to W on deterministic suites (Hc → W).} Because executable tools furnish a cheap reward, tool use should be the next clean crossing after reasoning (§3.5). \textit{Threshold/evidence:} at least one public open-weight model $\le 70$B total parameters reaches $\mathcal{I}_{\text{tool}} \ge 0.75$ on a held-out deterministic tool-use suite ($\ge 200$ tasks), raw self-hosted, where FULL supplies ReAct-style tool exemplars and control prompts and ABLATED removes them while preserving identical tool schemas and the action substrate. \textit{Falsifier:} no raw open-weight model clears $\mathcal{I}_{\text{tool}}\ge 0.75$; high tool-use performance keeps requiring an Hc/Hs loop or an external L controller. This is the single most informative measurement the §4.1 protocol could add next. ($p\approx 0.7$.)
+  \item \textbf{Single-primary-model agents dominate at equal compute (the swarm discriminator).} \textit{Threshold/evidence:} on the major public coding/web agent benchmarks, at least four of the top five systems with reproducible descriptions are single-primary-model agents plus substrate harness, and ablating a multi-agent system to one model at matched token/tool budget costs $<5$ points on average (benchmark artifacts + matched-compute single-agent ablation). \textit{Falsifier:} a majority of top-five systems require genuine multi-agent Hc/Hs coordination, and matched-compute single-agent ablations lose $\ge 10$ points. This is the cleanest test between the two terminal states below. ($p\approx 0.65$.)
+  \item \textbf{Hosted-"open" endpoints reveal Hs/template effects (Hs measurement, by mid-2028).} The Hs caveat of §4.1 is not merely theoretical. \textit{Threshold/evidence:} across $\ge 10$ hosted open-weight endpoints compared to raw self-hosted inference on reasoning or tool-use ablations, at least two differ by $|\Delta\mathcal{I}| \ge 0.15$ from chat templates, hidden system prompts, reasoning-token handling, or tool wrappers. \textit{Falsifier:} hosted-open and raw-self-hosted $\mathcal{I}$ agree within $0.10$ for every model across both capability families. A negative result \textit{strengthens} our use of hosted-open numbers as W-proxies; a positive one quantifies how much the serving stack contaminates an apparent W placement. ($p\approx 0.55$.)
+\end{enumerate}
+
+\textbf{The predictions discriminate between two terminal states.} Predictions 1, 2, and 5 describe inward migration and hold in both worlds; predictions 3, 4, and 6 turn on whether distribution wins. If the non-capability pressures that force distribution (privacy, latency, offline use, sovereignty, cost) do not bind, the inward trend runs to completion and there is \textit{no swarm}: a few large cloud models, the harness reduced to substrate, specialization handled intra-model by conditional computation rather than inter-model by agents. Prediction 6 is the sharp test: a single-model system that matches a multi-agent one at equal compute says the boundary stopped at the model's edge. So the failure of 3, 4, and the multi-agent side of 6 \textit{while 1, 2, and 5 hold} is not a refutation but a measurement: it locates where migration halted. We resist the stronger claim that the bitter lesson positively \textit{forbids} swarms: ensembles, cascades, and learned protocols are all scalable-computation strategies. What disfavors the swarm is narrower: it adds a coordination-learning problem a single model avoids, and that is a cost, not a law. The 1 / 1$'$ fork is orthogonal to this swarm axis: it is the registered test of whether inward migration \textit{completes} for context specifically, or halts with the learned-controller register as a stable endpoint rather than a way-station to W.
+
+\section{Limitations and Threats to Validity}
+
+\textbf{The map's cells are coarse and contested.} "Predominant register" hides genuine splits, and reasonable readers will place some capabilities differently; the map is a coordinate system, and only the reasoning row is so far backed by measurement (§4.1). \textbf{The audit is one client, one vendor, client-only.} It evidences the client-harness register of one product; server-harness and weights placements rest on inference and literature, and a real audit program must span several agents with reproducible, artifact-anchored appendices. \textbf{The ablation metric is demonstrated and identified to W for one capability only.} On hosted, opaque endpoints it separates the removable client scaffold from the served stack but cannot, alone, distinguish weights from a hidden server scaffold, and a \textit{hosted} open-weight endpoint (e.g. Together) only reduces, not eliminates, that confound. We resolve it for reasoning by re-running representative high- and low-$\mathcal{I}$ open models on a raw, self-hosted vLLM stack with no added system prompt and the model's public template disclosed in full (Appendix C), the inference path on which $\mathcal{I}$ identifies W under the model's public interface (§4.1); the raw runs reproduce the hosted-open numbers to within rounding. These two raw points (one high-, one low-$\mathcal{I}$) anchor the \textit{ends} of the open-weight column rather than its middle; broadening the raw-confirmed sample across the mid-range is a cheap strengthening we flag but have not done. Two further limits remain. First, the FULL/ABLATED contrast co-varies few-shot exemplars with the reasoning instruction and answer format; we therefore add a $2\times2$ factorial (§4.1) that separates the exemplar effect from the reasoning-instruction effect, but a fully crossed design over all three factors is still future work. Second, the identification so far covers only the reasoning row: extending open-weight, raw-stack ablations to the tool-use and context-management rows of Table 1 is the single most important outstanding empirical work. \textbf{Environment-gating is an enabling factor, not a measured law}, and "cheap, trainable environment" lacks an operational threshold. \textbf{The policy/substrate criterion has hard cases} (schemas, retrieval, governance-retained gates) we have flagged rather than resolved. \textbf{The train/deploy split the migration metaphor assumes is eroding.} Self-evolving runtime agents (the self-evolution component of Cao et al. 2026) blur harness and weights. \textbf{Multi-agent coordination is the framework's weakest region}: it is the one outward move, the least audited, and the most contingent on non-capability constraints; we have framed it as an open problem, not solved it. Finally, \textbf{some directional claims rest on gray literature} \citep{sutton2019,yao2025}, flagged at each use; the audit in §4 is independent of them.
+
+\section{Conclusion}
+
+We set out to read a run of separate engineering successes as one process and to make that reading precise enough to test. The honest object turned out not to be a ladder but a map: capability families placed across registers (weights, client and server harness, learned controller, projected), each placement disciplined by the evidence it admits, and the familiar harness-to-weights "trajectory" recovered as a \textit{trend on the map} rather than imposed as an axis. The contributions that survive a fair accounting are the map and its evidence discipline; the performance-retention ablation that makes the weights placement testable where scaffolds are removable; the separation of migrating policy from durable substrate; and a worked source-audit whose limits we have made load-bearing rather than incidental. The direction of travel is the bitter lesson's, not ours. What we add is the apparatus to say, for any capability, where it lives, how we know, and what would have to change for it to move, together with the admission that the one capability moving the other way, multi-agent coordination, is the part the map cannot yet chart, and the part most worth watching.
+
+\section*{Appendix A. Audit of the public Claude Code client bundle (\texttt{@anthropic-ai/claude-code} v2.1.89)}
+
+Every §4.2–4.4 claim about the \textit{client-harness} register, anchored to a token recoverable from the \textbf{publicly-distributed} npm package \texttt{@anthropic-ai/claude-code@2.1.89} (retrieved 2026-06; the client ships as a single $\sim$13 MB minified \texttt{cli.js}). We give grep-able tokens, not file-and-line: minification discards the source tree and \textbf{erases TypeScript types}, so we report only what survives in the shipped artifact — string literals (event names, environment variables, error messages) and runtime behavior — together with \textit{negative} claims established by the \textbf{absence} of a token across the whole bundle. These settle only the client-harness register; server-side behaviour is out of scope (§4.2). Reproduce with \texttt{npm pack @anthropic-ai/claude-code@2.1.89} and \texttt{grep} for the quoted tokens; \citet{arxiv260414228} audit the same client independently.
+
+\textbf{A.1 Telemetry carries scalar metadata, not output content.} The bundle defines $\sim$835 distinct \texttt{tengu\_*} analytics events; the tool-success event \texttt{tengu\_tool\_use\_success} attaches \texttt{toolResultSizeBytes} — the output's \textit{byte size} — never the output text. The same scalar shape flows to the first-party and Datadog (\texttt{datadoghq}) sinks. (The original source additionally enforces a scalar-only event \textit{type}; types are compiled away, so we rely on the shipped event names and payload fields, not the type.)
+
+\textbf{A.2 Permission decisions logged as bare facts.} The events \texttt{tengu\_tool\_use\_granted\_*} and \texttt{tengu\_tool\_use\_rejected\_*} record only the accept/reject decision with a tool name; the lone attached number is \texttt{waiting\_for\_user\_permission\_ms}. No edit content, diff, or file path appears in the payload.
+
+\textbf{A.3 Telemetry is opt-out.} The client reads \texttt{DISABLE\_TELEMETRY} (and a privacy-level setting) and routes analytics through gated first-party and \texttt{datadoghq} sinks that are bypassed when telemetry is disabled.
+
+\textbf{A.4 Routing is heuristic; classifiers ship disabled.} Auxiliary work is dispatched to a small fast model chosen by the env var \texttt{ANTHROPIC\_SMALL\_FAST\_MODEL}, falling back to a default Haiku model (\texttt{ANTHROPIC\_DEFAULT\_HAIKU\_MODEL}, \texttt{getDefaultHaikuModel}) — a hard-wired rule, not a learned router. The classifier ships as a disabled stub: the bundle contains the literal error string \texttt{This feature is disabled}.
+
+\textbf{A.5 Client-orchestrated subagents (Hc).} Subagents are spawned and configured by client code with explicit spawn modes (\texttt{single-session}, \texttt{worktree}); context and subagent orchestration therefore live in the client harness, not in a learned controller.
+
+\textbf{A.6 All inference is remote.} Every model call goes through the remote API client, tagged with the header \texttt{x-app} (value \texttt{cli}). A whole-bundle search of the shipped artifact finds \textbf{no} local-inference runtime (\texttt{llama.cpp}, \texttt{onnxruntime}, \texttt{node-llama}, \texttt{ggml}, or any local-model path are all absent), so within this client the subsystem that resembles a device-to-cloud hierarchy is IPC against the same remote models, not on-device inference.
+
+\textbf{A.7 Robustness across releases.} We anchored the reproducible recipe to v2.1.89, the last line that ships the client as one minified \texttt{cli.js} a plain \texttt{grep} reads directly. The current release (v2.1.175, retrieved 2026-06) repackages the client: the npm package becomes a thin platform-detecting wrapper whose \texttt{optionalDependencies} pull a per-platform compiled native binary ($\sim$250 MB), and the launcher copies that binary over a stub. Every anchor in A.1–A.6 survives inside the compiled binary, recoverable with \texttt{strings}/\texttt{grep -a} (for example \texttt{tengu\_tool\_use\_success}, \texttt{toolResultSizeBytes}, \texttt{waiting\_for\_user\_permission\_ms}, \texttt{ANTHROPIC\_SMALL\_FAST\_MODEL}, \texttt{This feature is disabled}); the distinct-\texttt{tengu\_*} event surface grows from $\sim$835 to $\sim$1{,}393, and the local-inference runtimes remain absent while the remote markers (\texttt{api.anthropic.com}, \texttt{x-app}) persist. The anchors therefore persist across the current release (and we found no countervailing local-inference markers), so the conclusions appear robust across these versions — though the compiled binary prevents the same source-level reconstruction. This is anchor persistence, not an artifact of one pinned bundle; we pin v2.1.89 only because its single-file form makes the recipe a one-line \texttt{grep}.
+
+\section*{Appendix B. Ablation experiment details (§4.1)}
+
+\textbf{Tasks.} $N=60$ integer-arithmetic word problems, 15 each at depth $k\in\{2,3,4,5\}$ (number of operations after an initial value), generated programmatically with a fixed seed; answers are exact integers (range 3–191). Generating rather than sampling a public benchmark makes item-level leakage unlikely; it does not prove the task \textit{distribution} is unseen (these are familiar arithmetic templates). Example ($k=5$): "A community garden starts with 51 jars. Then 27 more arrive. Then 20 are removed. Then 20 more arrive. Then 16 more arrive. Then 1 is removed. How many at the end?" (answer 93).
+
+\textbf{Conditions.} FULL: two fixed chain-of-thought exemplars + "think step by step," ending with "Final answer: N." ABLATED: zero-shot, "Solve this. Do not show any reasoning. Reply with only the final integer." Only the scaffold differs. The $2\times2$ factorial (§4.1, Table 4) adds two intermediate cells, \textit{0-shot + think} (reasoning instruction, no exemplars) and \textit{2-shot + final-only} (exemplars, no visible chain), so the exemplar and reasoning-instruction factors can be read off separately.
+
+\textbf{Models (30).} \textit{Hosted, opaque endpoints (12).} OpenAI: gpt-3.5-turbo, gpt-4o-mini, gpt-4o, gpt-4.1, gpt-5.2, gpt-5.5, o4-mini. Anthropic: claude-haiku-4.5, claude-sonnet-4.6, claude-opus-4.1. MiniMax (hosted reasoning MoEs): MiniMax-M3, MiniMax-M2.7. \textit{Open-weight, served by a neutral host (Together) (18).} Qwen/Qwen2.5-7B-Instruct-Turbo, Qwen/Qwen3.5-9B, Qwen/Qwen3-235B-A22B-Instruct-2507, Qwen/Qwen3.5-397B-A17B, meta-llama/Llama-3-8B-Instruct-Lite, meta-llama/Llama-3.3-70B-Instruct-Turbo, google/gemma-3n-E4B-it, google/gemma-4-31B-it, deepseek-ai/DeepSeek-V4-Pro, deepcogito/cogito-v2-1-671b, openai/gpt-oss-20b, openai/gpt-oss-120b, zai-org/GLM-5, zai-org/GLM-5.1, moonshotai/Kimi-K2.6, nvidia/nemotron-3-ultra-550b-a55b, LiquidAI/LFM2-24B-A2B, essentialai/rnj-1-instruct. The open-weight set is what makes a high $\mathcal{I}$ an \textit{identification} of W: public weights mean the placement reproduces on the raw model rather than on an opaque served stack (§4.1). Temperature 0; per-problem isolated calls; up to 4 retries on API/transport errors only, never on wrong answers, so no test-time search is introduced. Exact endpoint snapshots and dates should be pinned before submission.
+
+\textbf{Provenance of sizes and dates (Figures 2–3).} Each open-weight model's total/active parameter count and release date are taken from the vendor's announcement post or HuggingFace model card, verified at the time of writing; the per-model values and their sources live in the editable tables at the top of \texttt{fig\_size.py} and \texttt{fig\_timeline.py} in the supplement. Closed models publish no parameter counts and are therefore omitted from Figure 3 rather than estimated. Hosted endpoints (OpenAI, Anthropic, MiniMax) resolve through provider aliases whose underlying snapshot can drift, so their exact version/snapshot identifiers and the query date should be pinned before submission; Figure 2 uses each model's public announcement date.
+
+\textbf{Scoring.} Exact integer match. $\mathrm{base}=0$. $\mathcal{I}=\mathrm{acc}_{\text{abl}}/\mathrm{acc}_{\text{full}}$. We report both component accuracies as successes/60 (Tables 2–3) so that a low $\mathcal{I}$ from a capable model is visibly scaffold-dependence rather than inability. The 95\% CI on $\mathcal{I}$ is a \textbf{paired bootstrap} over the 60 jointly-resampled items ($10^4$ draws), which propagates denominator variance whenever $\mathrm{acc}_{\text{full}}<1$; for the saturated cells ($\mathrm{acc}_{\text{full}}=\mathrm{acc}_{\text{abl}}=1$) the ratio bootstrap is degenerate at a point, and we instead carry the honest floor as the \textbf{Wilson} interval on $\mathrm{acc}_{\text{abl}}$ ($60/60\Rightarrow[0.94,1.00]$, i.e. "0 failures observed," not "exactly 1"). Parsing validated by inspection of failures (e.g., a model returning \texttt{140} for gold 164 is a genuine error, not a parse miss).
+
+\textbf{Reproducibility supplement.} The supplement contains: \texttt{gen\_tasks.py} (the seeded generator) and \texttt{tasks\_reasoning.json} (all 60 items); \texttt{run\_experiment.py} (the provider-agnostic harness, exact FULL/ABLATED prompt strings); \texttt{factorial.py} (the four factorial conditions); \texttt{score.py} and \texttt{factorial\_score.py} (scorers, paired bootstrap, figure); \texttt{raw\_vllm\_run.py} (the self-hosted vLLM run of Appendix C); and the raw per-item model outputs under \texttt{runs/} and \texttt{runs\_raw/}.
+
+\section*{Appendix C. Raw self-hosted reproduction: strict W-identification (§4.1)}
+
+A hosted "open-weight" endpoint (Together) does not, by itself, identify the weights register: the provider still controls a serving stack the client cannot see (system prompts, chat-template choices, reasoning-token handling). To remove that last confound for the load-bearing rows, we re-ran the \textit{identical} 60-task protocol on a \textbf{raw inference stack we fully control}: open-source vLLM, the model's public checkpoint pulled directly from its weights repository, \textbf{no system prompt}, the tokenizer's own chat template (rendered form recorded), and greedy decoding (temperature 0, fixed seed). We ran one high-$\mathcal{I}$ model (\textbf{GPT-OSS-20B}, the "20B beats 671B" point) and one low-$\mathcal{I}$ control (\textbf{Qwen2.5-7B-Instruct}); the control matters because it shows the protocol also reproduces a \textit{low} value on raw weights, ruling out a stack that trivially saturates.
+
+\textbf{Table C1. Raw vLLM vs. Together} (same 60 tasks; greedy; component accuracies successes/60). A match between the raw and hosted $\mathcal{I}$ places the capability in \textbf{W}: the score is a property of the public weights, not of a serving stack.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lYYYYY}
+\toprule
+Model & Stack & $\mathrm{acc}_{\text{full}}$ & $\mathrm{acc}_{\text{abl}}$ & $\mathcal{I}$ & revision \\
+\midrule
+GPT-OSS-20B & raw vLLM (ours) & 60/60 & 60/60 & 1.00 & \texttt{6cee5e81ee83} \\
+GPT-OSS-20B & Together (hosted) & 60/60 & 60/60 & 1.00 & n/a \\
+Qwen2.5-7B-Instruct & raw vLLM (ours) & 60/60 & 7/60 & 0.12 & \texttt{a09a35458c70} \\
+Qwen2.5-7B-Instruct & Together (hosted) & 60/60 & 7/60 & 0.12 & n/a \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Result.} Both models reproduce their hosted $\mathcal{I}$ to within rounding on the raw, self-controlled stack: GPT-OSS-20B at $1.00$ and Qwen2.5-7B at $0.12$ (identical even at the item level: $7/60$ correct ablated on both stacks). The agreement settles the identification concern for these models: the high score is a property of the \textit{public weights}, not of Together's serving layer, so for GPT-OSS-20B the reasoning capability is identified in \textbf{W}; and the low score is equally a property of the weights, so the metric is not an artifact of a stack that trivially saturates. By extension this licenses reading the rest of the open-weight column (Table 3) as weight-level placements rather than serving-stack artifacts, while the strictly \textit{identified} rows remain the two reproduced here.
+
+\textbf{Disclosure.} vLLM version (0.10.1.1), transformers (4.57.x), exact model-revision commit hashes (\texttt{6cee5e8…}, \texttt{a09a354…}), the \textit{full rendered} chat template, \texttt{max\_model\_len} (8192), and greedy decode settings (temperature 0, fixed seed) are emitted by \texttt{raw\_vllm\_run.py} into \texttt{runs\_raw/manifest\_*.json} and shipped in the supplement, so the raw runs are reproducible to the commit. We add \textbf{no system prompt of our own} and pass a single user turn; we are explicit, however, that GPT-OSS-20B's \textit{public} chat template (the Harmony format) renders its own default system preamble, including \texttt{Reasoning: medium} and the analysis/final channel definitions, which we apply verbatim rather than suppress. This is the model's documented standard interface, not a hidden serving-side injection, and it is exactly why the identification is clean: under the ABLATED instruction ("no reasoning, final integer only") GPT-OSS-20B still reasons in its analysis channel and answers correctly, because the reasoning is trained into the weights and is not removed by the tested user-message scaffold, nor, as Table C2 shows, by dialing the template's instructed \texttt{reasoning\_effort} down to \texttt{low}. Qwen2.5-7B uses the standard ChatML template with no such preamble; ablating its visible scaffold drops it to $7/60$, since it has no trained internal channel to fall back on. The contrast is the result.
+
+\textbf{Robustness to the reasoning preamble.} Because GPT-OSS-20B's $\mathcal{I}=1.00$ is measured under the Harmony default \texttt{Reasoning: medium}, we test whether the placement survives \textit{dialing that preamble down}: we re-measure $\mathcal{I}$ on the same 60 tasks and decode settings with the template's \texttt{reasoning\_effort} set to \texttt{low} and to \texttt{high} (the rendered preamble change is recorded in the manifest). If $\mathcal{I}$ stays near $1$ as the instructed effort drops, the capability is in the weights rather than riding on the \texttt{medium} instruction.
+
+\textbf{Table C2. GPT-OSS-20B across Harmony reasoning levels} (raw vLLM, same 60 tasks, greedy).
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+\texttt{reasoning\_effort} & $\mathrm{acc}_{\text{full}}$ & $\mathrm{acc}_{\text{abl}}$ & $\mathcal{I}$ \\
+\midrule
+low & 60/60 & 60/60 & 1.00 \\
+medium (baseline) & 60/60 & 60/60 & 1.00 \\
+high & 60/60 & 60/60 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$\mathcal{I}$ is \textbf{invariant to the reasoning preamble}: GPT-OSS-20B solves all 60 problems with no visible scaffold at \textit{every} instructed effort level, including \texttt{low}. (The manifest confirms the rendered preamble actually changed, \texttt{Reasoning: low}/\texttt{medium}/\texttt{high}, so this is a genuine variation, not a no-op.) The placement therefore does not ride on the \texttt{medium} default; the multi-step reasoning is in the weights and is not removed by \textit{either} of the ablations we tested: the user-message scaffold or dialing the template's instructed effort down to \texttt{low}. (We claim "not removed by the tested ablations," not unremovable in an absolute sense.) This is the cleanest form of the W claim the open-weight setting allows for this capability and task family.
+
+
+
+\nocite{*}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

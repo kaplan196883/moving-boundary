@@ -1,0 +1,23 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.blg
+# Python
+__pycache__/
+*.pyc
+# Local env / secrets (never commit)
+.env
+.env.*
+*.pem
+corp_ca_bundle*
+# OS
+.DS_Store
+Thumbs.db
+# Archives / scratch
+*.tar.gz
+_v/

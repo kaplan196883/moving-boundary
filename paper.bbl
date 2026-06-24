@@ -1,0 +1,268 @@
+\begin{thebibliography}{47}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Wang et~al.(2022)Wang, Wei, Schuurmans, et~al.]{arxiv220311171}
+X.~Wang, J.~Wei, D.~Schuurmans, et~al.
+\newblock Self-consistency improves chain of thought reasoning in language
+  models, 2022.
+\newblock URL \url{https://arxiv.org/abs/2203.11171}.
+
+\bibitem[Lightman et~al.(2023)Lightman, Kosaraju, Burda,
+  et~al.]{arxiv230520050}
+H.~Lightman, V.~Kosaraju, Y.~Burda, et~al.
+\newblock Let's verify step by step, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.20050}.
+
+\bibitem[Zelikman et~al.(2022)Zelikman, Wu, Mu, and Goodman]{arxiv220314465}
+E.~Zelikman, Y.~Wu, J.~Mu, and N.~D Goodman.
+\newblock Star: Bootstrapping reasoning with reasoning, 2022.
+\newblock URL \url{https://arxiv.org/abs/2203.14465}.
+
+\bibitem[DeepSeek-AI(2025)]{arxiv250112948}
+DeepSeek-AI.
+\newblock Deepseek-r1: Incentivizing reasoning capability in llms via
+  reinforcement learning, 2025.
+\newblock URL \url{https://arxiv.org/abs/2501.12948}.
+
+\bibitem[Yao et~al.(2023)Yao, Zhao, Yu, et~al.]{arxiv221003629}
+S.~Yao, J.~Zhao, D.~Yu, et~al.
+\newblock React: Synergizing reasoning and acting in language models, 2023.
+\newblock URL \url{https://arxiv.org/abs/2210.03629}.
+
+\bibitem[Schick et~al.(2023)Schick, Dwivedi-Yu, Dessì, et~al.]{arxiv230204761}
+T.~Schick, J.~Dwivedi-Yu, R.~Dessì, et~al.
+\newblock Toolformer: Language models can teach themselves to use tools, 2023.
+\newblock URL \url{https://arxiv.org/abs/2302.04761}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Geng, Yu, et~al.]{arxiv250902547}
+G.~Zhang, H.~Geng, X.~Yu, et~al.
+\newblock The landscape of agentic reinforcement learning for llms: A survey,
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2509.02547}.
+
+\bibitem[Plaat et~al.(2025)Plaat, van Duijn, van Stein, et~al.]{arxiv250323037}
+A.~Plaat, M.~van Duijn, N.~van Stein, et~al.
+\newblock Agentic large language models, a survey, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.23037}.
+
+\bibitem[Sutton(2019)]{sutton2019}
+R~Sutton.
+\newblock The bitter lesson.
+\newblock \emph{(essay)}, 2019.
+
+\bibitem[Yao(2025)]{yao2025}
+S~Yao.
+\newblock The second half.
+\newblock \emph{ysymyth}, 2025.
+
+\bibitem[Wei et~al.(2022)Wei, Wang, Schuurmans, et~al.]{arxiv220111903}
+J.~Wei, X.~Wang, D.~Schuurmans, et~al.
+\newblock Chain-of-thought prompting elicits reasoning in large language
+  models, 2022.
+\newblock URL \url{https://arxiv.org/abs/2201.11903}.
+
+\bibitem[Wang et~al.(2023)Wang, Xie, Jiang, et~al.]{arxiv230516291}
+G.~Wang, Y.~Xie, Y.~Jiang, et~al.
+\newblock Voyager: An open-ended embodied agent with large language models,
+  2023.
+\newblock URL \url{https://arxiv.org/abs/2305.16291}.
+
+\bibitem[Shinn et~al.(2023)Shinn, Cassano, Gopinath, et~al.]{arxiv230311366}
+N.~Shinn, F.~Cassano, A.~Gopinath, et~al.
+\newblock Reflexion: Language agents with verbal reinforcement learning, 2023.
+\newblock URL \url{https://arxiv.org/abs/2303.11366}.
+
+\bibitem[Mei et~al.(2025)Mei, Yao, Ge, et~al.]{arxiv250713334}
+L.~Mei, J.~Yao, Y.~Ge, et~al.
+\newblock A survey of context engineering for large language models, 2025.
+\newblock URL \url{https://arxiv.org/abs/2507.13334}.
+
+\bibitem[Hua et~al.(2025)Hua, Ye, Fu, et~al.]{arxiv251026493}
+Q.~Hua, L.~Ye, D.~Fu, et~al.
+\newblock Context engineering 2.0: The context of context engineering, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.26493}.
+
+\bibitem[Packer et~al.(2023)Packer, Wooders, Lin, et~al.]{arxiv231008560}
+C.~Packer, S.~Wooders, K.~Lin, et~al.
+\newblock Memgpt: Towards llms as operating systems, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.08560}.
+
+\bibitem[Park et~al.(2023)Park, O'Brien, Cai, et~al.]{arxiv230403442}
+J.~S. Park, J.~C. O'Brien, C.~J. Cai, et~al.
+\newblock Generative agents: Interactive simulacra of human behavior, 2023.
+\newblock URL \url{https://arxiv.org/abs/2304.03442}.
+
+\bibitem[{{arXiv:2510.12635}}(2025)]{arxiv251012635}
+{{arXiv:2510.12635}}.
+\newblock Memory as action: Autonomous context curation for long-horizon
+  agentic tasks, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.12635}.
+
+\bibitem[Sun et~al.(2025)Sun, Lu, Ling, et~al.]{arxiv251011967}
+W.~Sun, M.~Lu, Z.~Ling, et~al.
+\newblock Scaling long-horizon llm agent via context-folding, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.11967}.
+
+\bibitem[Lu et~al.(2025)Lu, Sun, Du, et~al.]{arxiv251006727}
+M.~Lu, W.~Sun, W.~Du, et~al.
+\newblock Scaling llm multi-turn rl with end-to-end summarization-based context
+  management, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.06727}.
+
+\bibitem[Lepikhin et~al.(2020)Lepikhin, Lee, Xu, et~al.]{arxiv200616668}
+D.~Lepikhin, H.~Lee, Y.~Xu, et~al.
+\newblock Gshard: Scaling giant models with conditional computation, 2020.
+\newblock URL \url{https://arxiv.org/abs/2006.16668}.
+
+\bibitem[Fedus et~al.(2021)Fedus, Zoph, and Shazeer]{arxiv210103961}
+W.~Fedus, B.~Zoph, and N~Shazeer.
+\newblock Switch transformers, 2021.
+\newblock URL \url{https://arxiv.org/abs/2101.03961}.
+
+\bibitem[Cai et~al.(2024)Cai, Jiang, Wang, et~al.]{arxiv240706204}
+W.~Cai, J.~Jiang, F.~Wang, et~al.
+\newblock A survey on mixture of experts in large language models, 2024.
+\newblock URL \url{https://arxiv.org/abs/2407.06204}.
+
+\bibitem[Chen et~al.(2023)Chen, Zaharia, and Zou]{arxiv230505176}
+L.~Chen, M.~Zaharia, and J~Zou.
+\newblock Frugalgpt: How to use large language models while reducing cost and
+  improving performance, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.05176}.
+
+\bibitem[Ong et~al.(2024)Ong, Almahairi, Wu, et~al.]{arxiv240618665}
+I.~Ong, A.~Almahairi, V.~Wu, et~al.
+\newblock Routellm: Learning to route llms with preference data, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.18665}.
+
+\bibitem[Khattab et~al.(2023)Khattab, Singhvi, Maheshwari,
+  et~al.]{arxiv231003714}
+O.~Khattab, A.~Singhvi, A.~Maheshwari, et~al.
+\newblock Dspy: Compiling declarative language model calls into self-improving
+  pipelines, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.03714}.
+
+\bibitem[Tran et~al.(2025)Tran, Dao, Nguyen, et~al.]{arxiv250106322}
+K.-T. Tran, D.~Dao, M.-D. Nguyen, et~al.
+\newblock Multi-agent collaboration mechanisms: A survey of llms, 2025.
+\newblock URL \url{https://arxiv.org/abs/2501.06322}.
+
+\bibitem[Yan et~al.(2025)Yan, Zhou, Zhang, et~al.]{arxiv250214321}
+B.~Yan, Z.~Zhou, L.~Zhang, et~al.
+\newblock Beyond self-talk: A communication-centric survey of llm-based
+  multi-agent systems, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.14321}.
+
+\bibitem[Wang et~al.(2025)Wang, Chen, Yang, et~al.]{arxiv251013890}
+F.~Wang, J.~Chen, S.~Yang, et~al.
+\newblock A survey on collaborating small and large language models, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.13890}.
+
+\bibitem[Sharma and Mehta(2025)]{arxiv251003847}
+R.~Sharma and M~Mehta.
+\newblock Small language models for agentic systems: A survey, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.03847}.
+
+\bibitem[Li et~al.(2025)Li, Wang, Xu, et~al.]{arxiv250716731}
+S.~Li, H.~Wang, W.~Xu, et~al.
+\newblock Collaborative inference and learning between edge slms and cloud
+  llms, 2025.
+\newblock URL \url{https://arxiv.org/abs/2507.16731}.
+
+\bibitem[Jimenez et~al.(2023)Jimenez, Yang, Wettig, et~al.]{arxiv231006770}
+C.~Jimenez, J.~Yang, A.~Wettig, et~al.
+\newblock Swe-bench: Can language models resolve real-world github issues?,
+  2023.
+\newblock URL \url{https://arxiv.org/abs/2310.06770}.
+
+\bibitem[Zhou et~al.(2023)Zhou, Xu, Zhu, et~al.]{arxiv230713854}
+S.~Zhou, F.~F. Xu, H.~Zhu, et~al.
+\newblock Webarena: A realistic web environment for building autonomous agents,
+  2023.
+\newblock URL \url{https://arxiv.org/abs/2307.13854}.
+
+\bibitem[Golubev et~al.(2025)Golubev, Trofimova, Polezhaev,
+  et~al.]{arxiv250803501}
+A.~Golubev, M.~Trofimova, S.~Polezhaev, et~al.
+\newblock Training long-context, multi-turn software engineering agents with
+  reinforcement learning, 2025.
+\newblock URL \url{https://arxiv.org/abs/2508.03501}.
+
+\bibitem[Da et~al.(2025)Da, Wang, Deng, et~al.]{arxiv250611425}
+J.~Da, C.~Wang, X.~Deng, et~al.
+\newblock Agent-rlvr: Training software engineering agents via guidance and
+  environment rewards, 2025.
+\newblock URL \url{https://arxiv.org/abs/2506.11425}.
+
+\bibitem[Sutton et~al.(1999)Sutton, Precup, and Singh]{sutton1999}
+R.~Sutton, D.~Precup, and S~Singh.
+\newblock Between mdps and semi-mdps: A framework for temporal abstraction in
+  reinforcement learning.
+\newblock \emph{Artificial Intelligence 112(1–2)}, 1999.
+
+\bibitem[Cao et~al.(2026)Cao, Chang, Li, et~al.]{arxiv260223720}
+S.~Cao, Z.~Chang, C.~Li, et~al.
+\newblock The auton agentic ai framework, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.23720}.
+
+\bibitem[Ouyang et~al.(2022)Ouyang, Wu, Jiang, et~al.]{arxiv220302155}
+L.~Ouyang, J.~Wu, X.~Jiang, et~al.
+\newblock Training language models to follow instructions with human feedback,
+  2022.
+\newblock URL \url{https://arxiv.org/abs/2203.02155}.
+
+\bibitem[Zhao et~al.(2025)Zhao, Chang, Liu, et~al.]{arxiv250924945}
+C.~Zhao, E.~Chang, Z.~Liu, et~al.
+\newblock Mobilellm-r1: Sub-billion language model reasoners, 2025.
+\newblock URL \url{https://arxiv.org/abs/2509.24945}.
+
+\bibitem[Hao et~al.(2025)Hao, Wei, Wang, et~al.]{arxiv250923324}
+Z.~Hao, J.~Wei, T.~Wang, et~al.
+\newblock Scaling llm test-time compute with mobile npu on smartphones, 2025.
+\newblock URL \url{https://arxiv.org/abs/2509.23324}.
+
+\bibitem[Tummalapalli et~al.(2026)Tummalapalli, Arayakandy, Pal, and
+  Kundan]{arxiv260323640}
+P.~Tummalapalli, S.~Arayakandy, R.~Pal, and K~Kundan.
+\newblock Llm inference at the edge: Mobile, npu, and gpu trade-offs under
+  sustained load, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.23640}.
+
+\bibitem[Liu et~al.(2026)Liu, Zhao, Shang, and Shen]{arxiv260414228}
+J.~Liu, X.~Zhao, X.~Shang, and Z~Shen.
+\newblock Dive into claude code: The design space of today's and future ai
+  agent systems, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.14228}.
+
+\bibitem[Rafailov et~al.(2023)Rafailov, Sharma, Mitchell,
+  et~al.]{arxiv230518290}
+R.~Rafailov, A.~Sharma, E.~Mitchell, et~al.
+\newblock Direct preference optimization, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.18290}.
+
+\bibitem[Jiang et~al.(2024)Jiang, Sablayrolles, Roux, et~al.]{arxiv240104088}
+A.~Q. Jiang, A.~Sablayrolles, A.~Roux, et~al.
+\newblock Mixtral of experts, 2024.
+\newblock URL \url{https://arxiv.org/abs/2401.04088}.
+
+\bibitem[Lo et~al.(2024)Lo, Huang, Qiu, et~al.]{arxiv240618219}
+K.~M. Lo, Z.~Huang, Z.~Qiu, et~al.
+\newblock A closer look into mixture-of-experts in large language models, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.18219}.
+
+\bibitem[Herbst et~al.(2026)Herbst, Wermter, and Lee]{arxiv260402178}
+J.~Herbst, S.~Wermter, and J.~H Lee.
+\newblock The expert strikes back: Interpreting mixture-of-experts language
+  models at expert level, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.02178}.
+
+\bibitem[Anthropic(2024)]{anthropic2024}
+Anthropic.
+\newblock Building effective agents.
+\newblock \emph{(engineering guide)}, 2024.
+
+\end{thebibliography}
